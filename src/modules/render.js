@@ -16,15 +16,24 @@ filterSelect.addEventListener('change', ({ target }) => {
 });
 // Reset select value when page re-loads
 filterSelect.value = '';
+
 // TODO:
 // 1- As soon as user starts to type there will be A small clear(×) button inside the search
 //  input that clears user input that in effect to that all products should be rendered
+// Get search input
+const searchInput = document.getElementById('search');
+const clearSearchButton = document.getElementById('clearSearch-button');
+// Show clear search input if there is user input value
+clearSearchButton.hidden = searchInput.value ? false : true;
+clearSearchButton.addEventListener('click', () => {
+  searchInput.value = '';
+  clearSearchButton.hidden = true;
+  renderProducts(menu.products);
+});
 
 const setupSearchListener = () => {
   // Get the paragraph that shows error message when there is no search match
   const notFound_searchError = document.getElementById('search-error');
-  // Get search input
-  const searchInput = document.getElementById('search');
   // Create a timeoutID variable
   let timeoutID;
 
@@ -47,11 +56,13 @@ const setupSearchListener = () => {
       if (userInput === '') {
         selected_cat_products_state = null;
         notFound_searchError.textContent = '';
+        clearSearchButton.hidden = true;
         renderProducts(menu.products);
         return;
       }
       // Non-empty query → search across all products, category is overridden
       selected_cat_products_state = null;
+      clearSearchButton.hidden = false;
       const matches = menu.products.filter(
         (p) =>
           p.nameFa.includes(userInput) ||
