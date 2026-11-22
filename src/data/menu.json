@@ -55,17 +55,6 @@
       "image": "/src/assets/images/cheesecake.jpg",
       "available": false,
       "tags": ["دسر"]
-    },
-    {
-      "id": "p3",
-      "categoryId": "dessert",
-      "name": "Cheesecake",
-      "nameFa": "چیزکیک",
-      "price": 150000,
-      "description": "سبک کلاسیک نیویورکی",
-      "image": "/src/assets/images/cheesecake.jpg",
-      "available": false,
-      "tags": ["دسر"]
     }
   ]
 }

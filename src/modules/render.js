@@ -2,13 +2,7 @@ import { selectCategory } from '../utils/cat-selection.js';
 import menu from '../data/menu.json';
 import { createProductCards } from '../utils/create-product-cards.js';
 
-// All these below lines probably should go in their own function below or modules later.
-// Create a state for category(later type is gonna be array).
 let selected_cat_products_state = null;
-// Create a state for search that stores array of products that are matched with user input
-let search_state = [];
-// Get the paragraph that shows error message when there is no search match
-const notFound_searchError = document.getElementById('search-error');
 
 // Create state for quick filtering(later type is gonna be array).
 let qFilter_state = null;
@@ -20,6 +14,65 @@ filterSelect.addEventListener('change', ({ target }) => {
   // Render filter related product
   renderProducts(qFilter_state);
 });
+// Reset select value when page re-loads
+filterSelect.value = '';
+// TODO:
+// 1- As soon as user starts to type there will be A small clear(×) button inside the search
+//  input that clears user input that in effect to that all products should be rendered
+
+const setupSearchListener = () => {
+  // Get the paragraph that shows error message when there is no search match
+  const notFound_searchError = document.getElementById('search-error');
+  // Get search input
+  const searchInput = document.getElementById('search');
+  // Create a timeoutID variable
+  let timeoutID;
+
+  // Create render error message for when there is no match for user input search
+  const renderSearchError = () => {
+    notFound_searchError.textContent = 'محصولی یافت نشد!';
+    notFound_searchError.className = 'text-red-500';
+  };
+  searchInput.addEventListener('input', ({ target }) => {
+    // Reset filterSelect.value  when a search runs
+    filterSelect.value = '';
+    // Clear timeoutID
+    clearTimeout(timeoutID);
+    // This part should have an 200ms delay
+    timeoutID = setTimeout(() => {
+      // Create user input variable
+      let userInput = '';
+      userInput = target.value.trim();
+      // Empty search → fall back to category selection (or all)
+      if (userInput === '') {
+        selected_cat_products_state = null;
+        notFound_searchError.textContent = '';
+        renderProducts(menu.products);
+        return;
+      }
+      // Non-empty query → search across all products, category is overridden
+      selected_cat_products_state = null;
+      const matches = menu.products.filter(
+        (p) =>
+          p.nameFa.includes(userInput) ||
+          p.name.toLowerCase().includes(userInput.toLowerCase()),
+      );
+      // If search state was empty
+      if (matches.length === 0) {
+        // Render not found error message.
+        renderSearchError();
+        // Render all the product so consistency remain intact.
+        renderProducts(menu.products);
+      } else {
+        // Otherwise reset the error message
+        notFound_searchError.textContent = '';
+        // Render products that have been matched with user input
+        renderProducts(matches);
+      }
+    }, 200);
+  });
+};
+setupSearchListener();
 
 function renderCatTabs() {
   // Create a div container for categories.
@@ -31,6 +84,7 @@ function renderCatTabs() {
 
   const makeCatTab = (id, nameFa) => {
     const li = document.createElement('li');
+    //  TODO: Create visually effect show witch item is selected with help of selected_cat_products_state.
     li.className = 'underline text-blue-800 cursor-pointer';
     li.textContent = nameFa;
     // Use custom data attribute(data-*) by using .dataset for setting the category on LIs instead of using id,
@@ -38,26 +92,8 @@ function renderCatTabs() {
     li.dataset.category = id;
     const handle_catSelection_click = () => {
       //  Clean the filter list option and re-create them so it won't be conflict with category selection
-      filterSelect.innerHTML = '';
-      const defaultOption = menu.filterOptions.find(
-        (option) => option.value === '',
-      );
-      const defaultOptionElement = document.createElement('option');
-      defaultOptionElement.value = defaultOption.value;
-      defaultOptionElement.textContent = defaultOption.content;
-      defaultOptionElement.disabled = defaultOption.disabled;
-      defaultOptionElement.selected = defaultOption.selected;
-      defaultOptionElement.className = 'qFilter-item';
-      filterSelect.appendChild(defaultOptionElement);
-      menu.filterOptions.forEach((option) => {
-        if (option.value !== '') {
-          const optionElement = document.createElement('option');
-          optionElement.value = option.value;
-          optionElement.textContent = option.content;
-          optionElement.className = 'qFilter-item';
-          filterSelect.appendChild(optionElement);
-        }
-      });
+      filterSelect.value = '';
+
       // Update category state with all or new products array that it's list item has been clicked.
       selected_cat_products_state =
         id === 'all' ? menu.products : selectCategory(id, menu.products);
@@ -73,59 +109,7 @@ function renderCatTabs() {
   ul.appendChild(makeCatTab('all', 'همه'));
 }
 
-// TODO: Add logic for when no product matches to user input witch should render an appropriate message
-// Search behavior should re-render the products container
-// Search filter is live and shows only "products whose name matches the user input" with
-// "search render debounce or delay of 200ms"
-// As soon as user starts to type there will be A small clear(×) button inside the search
-//  input that clears user input that in effect to that all products
-// should be rendered
-// Nothing else changes
-
-const searchProducts = () => {
-  // Get search input
-  const searchInput = document.getElementById('search');
-  // Create a timeoutID variable
-  let timeoutID;
-  // Create user input variable
-  let userInput = '';
-  // Create render error message for when there is no match for user input search
-  const renderSearchError = () => {
-    notFound_searchError.textContent = '';
-    notFound_searchError.textContent = 'محصولی یافت نشد!';
-    notFound_searchError.className = 'text-red-500';
-  };
-  // Create search change event listener and handler
-  searchInput.addEventListener('input', ({ target }) => {
-    search_state = [];
-    // Clear timeoutID
-    clearTimeout(timeoutID);
-    // This part should have an 200ms delay
-    timeoutID = setTimeout(() => {
-      userInput = target.value.trim();
-      menu.products.forEach((product) => {
-        if (!userInput || product.nameFa.includes(userInput)) {
-          search_state.push(product);
-        }
-      });
-      // If search state was empty
-      if (search_state.length === 0) {
-        // Render not found error message.
-        renderSearchError();
-        // Render all the product so consistency remain intact.
-        renderProducts(menu.products);
-      } else {
-        // Otherwise reset the error message
-        notFound_searchError.textContent = '';
-        // Render products that have been matched with user input
-        renderProducts(search_state);
-      }
-    }, 200);
-  });
-};
-
 const renderProducts = (products) => {
-  const main = document.querySelector('main');
   // Create a div container for all the products
   let productsDiv = document.getElementById('products');
   productsDiv.innerHTML = '';
@@ -141,5 +125,4 @@ const renderProducts = (products) => {
 export function renderApp(products) {
   renderCatTabs();
   renderProducts(selected_cat_products_state || products);
-  searchProducts();
 }
