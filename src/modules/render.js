@@ -3,6 +3,8 @@ import menu from '../data/menu.json';
 import { createProductCards } from '../utils/create-product-cards.js';
 
 let selected_cat_products_state = null;
+// Get the paragraph that shows error message when there is no search match
+const notFound_searchError = document.getElementById('search-error');
 
 // Create state for quick filtering(later type is gonna be array).
 let qFilter_state = null;
@@ -18,22 +20,20 @@ filterSelect.addEventListener('change', ({ target }) => {
 filterSelect.value = '';
 
 // TODO:
-// 1- As soon as user starts to type there will be A small clear(×) button inside the search
-//  input that clears user input that in effect to that all products should be rendered
-// Get search input
+// Reset not fount error when clear search button pressed and also add comment for below codes
 const searchInput = document.getElementById('search');
 const clearSearchButton = document.getElementById('clearSearch-button');
 // Show clear search input if there is user input value
 clearSearchButton.hidden = searchInput.value ? false : true;
 clearSearchButton.addEventListener('click', () => {
   searchInput.value = '';
+  notFound_searchError.textContent = '';
   clearSearchButton.hidden = true;
+
   renderProducts(menu.products);
 });
 
 const setupSearchListener = () => {
-  // Get the paragraph that shows error message when there is no search match
-  const notFound_searchError = document.getElementById('search-error');
   // Create a timeoutID variable
   let timeoutID;
 
