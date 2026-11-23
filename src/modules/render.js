@@ -3,9 +3,7 @@ import menu from '../data/menu.json';
 import { createProductCards } from '../utils/create-product-cards.js';
 
 let selected_cat_products_state = null;
-// Get the paragraph that shows error message when there is no search match
-const notFound_searchError = document.getElementById('search-error');
-
+/*----------------------------------------------------------------------------------------*/
 // Create state for quick filtering(later type is gonna be array).
 let qFilter_state = null;
 // Get select element of the Q-filters
@@ -18,25 +16,25 @@ filterSelect.addEventListener('change', ({ target }) => {
 });
 // Reset select value when page re-loads
 filterSelect.value = '';
-
-// TODO:
-// Reset not fount error when clear search button pressed and also add comment for below codes
+/*----------------------------------------------------------------------------------------*/
+// Get search input and clear button that will be sued for setting up search logic
 const searchInput = document.getElementById('search');
 const clearSearchButton = document.getElementById('clearSearch-button');
+// Get the paragraph that shows error message when there is no search match
+const notFound_searchError = document.getElementById('search-error');
 // Show clear search input if there is user input value
 clearSearchButton.hidden = searchInput.value ? false : true;
+// Add handler for clear user search input button
 clearSearchButton.addEventListener('click', () => {
   searchInput.value = '';
   notFound_searchError.textContent = '';
   clearSearchButton.hidden = true;
-
   renderProducts(menu.products);
 });
-
+/*----------------------------------------------------------------------------------------*/
 const setupSearchListener = () => {
   // Create a timeoutID variable
   let timeoutID;
-
   // Create render error message for when there is no match for user input search
   const renderSearchError = () => {
     notFound_searchError.textContent = 'محصولی یافت نشد!';
@@ -83,7 +81,7 @@ const setupSearchListener = () => {
   });
 };
 setupSearchListener();
-
+/*----------------------------------------------------------------------------------------*/
 function renderCatTabs() {
   // Create a div container for categories.
   const cats_container_div = document.getElementById('cats-container');
@@ -91,7 +89,6 @@ function renderCatTabs() {
   const ul = document.createElement('ul');
   cats_container_div.appendChild(ul);
   ul.className = 'flex px-1.5 justify-between';
-
   const makeCatTab = (id, nameFa) => {
     const li = document.createElement('li');
     //  TODO: Create visually effect show witch item is selected with help of selected_cat_products_state.
@@ -103,7 +100,6 @@ function renderCatTabs() {
     const handle_catSelection_click = () => {
       //  Clean the filter list option and re-create them so it won't be conflict with category selection
       filterSelect.value = '';
-
       // Update category state with all or new products array that it's list item has been clicked.
       selected_cat_products_state =
         id === 'all' ? menu.products : selectCategory(id, menu.products);
@@ -118,7 +114,7 @@ function renderCatTabs() {
   );
   ul.appendChild(makeCatTab('all', 'همه'));
 }
-
+/*----------------------------------------------------------------------------------------*/
 const renderProducts = (products) => {
   // Create a div container for all the products
   let productsDiv = document.getElementById('products');
@@ -131,7 +127,7 @@ const renderProducts = (products) => {
     productsDiv.appendChild(productDiv);
   });
 };
-
+/*----------------------------------------------------------------------------------------*/
 export function renderApp(products) {
   renderCatTabs();
   renderProducts(selected_cat_products_state || products);
