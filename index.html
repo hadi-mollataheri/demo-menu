@@ -15,21 +15,23 @@
 
           <div id="search-container" class="flex flex-col">
             <label for="search" class="w-30">جستجوی محصول</label>
-            <input
-              id="search"
-              type="search"
-              placeholder="مثال: قهوه"
-              class="w-full pr-1.5 border-b outline-0"
-            />
-            <button
-            id="clearSearch-button"
-              hidden="true"
-              class="text-3xl font-bold cursor-pointer inline-block w-5"
-            >
-              ×
-            </button>
+            <div id="search-clear" class="flex">
+              <input
+                id="search"
+                type="search"
+                placeholder="مثال: قهوه"
+                class="w-full pr-1.5 border-b outline-0 h-10"
+              />
+              <button
+                id="clearSearch-button"
+                hidden="true"
+                class="text-3xl font-bold cursor-pointer inline-block w-5 border-b"
+              >
+                ×
+              </button>
+            </div>
+            <p id="search-error"></p>
           </div>
-          <p id="search-error"></p>
         </div>
 
         <div id="quick-filters" class="my-7 flex justify-between">
