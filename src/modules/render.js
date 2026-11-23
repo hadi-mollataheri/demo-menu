@@ -40,7 +40,6 @@ const setupSearchListener = () => {
   // Create render error message for when there is no match for user input search
   const renderSearchError = () => {
     notFound_searchError.textContent = 'محصولی یافت نشد!';
-    notFound_searchError.className = 'text-red-500';
   };
   searchInput.addEventListener('input', ({ target }) => {
     // Reset filterSelect.value  when a search runs

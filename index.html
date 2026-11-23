@@ -7,15 +7,15 @@
     <link href="/src/style.css" rel="stylesheet" />
     <script type="module" src="/src/main.js" defer></script>
   </head>
-  <body class="m-5">
-    <header class="h-52 w-full">
+  <body class="mx-5 my-12">
+    <header class="h-65 w-full">
       <nav>
         <div id="cats-search-container">
-          <div id="cats-container" class="my-7"></div>
+          <div id="cats-container" class="mb-10"></div>
 
           <div id="search-container" class="flex flex-col">
             <label for="search" class="w-30">جستجوی محصول</label>
-            <div id="search-clear" class="flex">
+            <div id="search-clear" class="flex mb-3">
               <input
                 id="search"
                 type="search"
@@ -30,11 +30,11 @@
                 ×
               </button>
             </div>
-            <p id="search-error"></p>
+            <p id="search-error" class="text-red-500"></p>
           </div>
         </div>
 
-        <div id="quick-filters" class="my-7 flex justify-between">
+        <div id="quick-filters" class="mt-10 flex justify-between">
           <div id="filters" class="w-1/2">
             <label for="dropdown-options">فیلتر ها</label>
             <select id="dropdown-options" name="filter">
@@ -64,8 +64,7 @@
         </div>
       </nav>
     </header>
-    <main class="max-w-5xl mx-auto">
-      <!-- FIX: Grid is broken -->
+    <main class="max-w-5xl mx-auto my-15">
       <div
         id="products"
         class="grid gap-10 justify-items-center grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
