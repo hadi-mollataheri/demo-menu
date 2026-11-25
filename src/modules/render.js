@@ -1,21 +1,56 @@
 import { selectCategory } from '../utils/cat-selection.js';
 import menu from '../data/menu.json';
 import { createProductCards } from '../utils/create-product-cards.js';
+import { return_available_products } from '../utils/availability-check.js';
 
 let selected_cat_products_state = null;
+// Create a div container for all the products
+let productsDiv = document.getElementById('products');
+const availabilityError = document.getElementById('availabilityError');
 /*----------------------------------------------------------------------------------------*/
 // Create state for quick filtering(later type is gonna be array).
 let qFilter_state = null;
 // Get select element of the Q-filters
 const filterSelect = document.getElementById('dropdown-options');
+const filtersContainer = document.getElementById('filters');
 // Listen for change event and update qFilter state
 filterSelect.addEventListener('change', ({ target }) => {
   qFilter_state = selectCategory(target.value, menu.products);
+  availabilityError.textContent = '';
+  checkbox.checked = false;
+  filtersContainer.className = 'text-black w-1/2';
   // Render filter related product
   renderProducts(qFilter_state);
 });
 // Reset select value when page re-loads
 filterSelect.value = '';
+/* AVAILABILITY CHECK */
+const checkbox = document.querySelector('input#availability-check');
+checkbox.checked = false;
+// const justAvailable_state = checkbox.checked;
+checkbox.addEventListener('click', (event) => {
+  // console.log(event.target.checked);
+  let filtered_available_products = null;
+  if (filterSelect.value && checkbox.checked) {
+    filtered_available_products = return_available_products(
+      filterSelect.value,
+      menu.products,
+    );
+    if (filtered_available_products.length > 0) {
+      renderProducts(filtered_available_products);
+    } else {
+      productsDiv.innerHTML = '';
+      availabilityError.textContent =
+        'موجودی محصولی که انتخاب کرده‌اید به اتمام رسیده است. لطفا محصول دیگری انتخاب بفرمایید. ';
+    }
+  } else if (filterSelect.value && !checkbox.checked) {
+    availabilityError.textContent = '';
+    renderProducts(qFilter_state);
+  } else {
+    filtersContainer.className = 'text-red-600 w-1/2';
+    checkbox.checked = false;
+  }
+});
 /*----------------------------------------------------------------------------------------*/
 // Get search input and clear button that will be sued for setting up search logic
 const searchInput = document.getElementById('search');
@@ -53,6 +88,8 @@ const setupSearchListener = () => {
       if (userInput === '') {
         selected_cat_products_state = null;
         notFound_searchError.textContent = '';
+        availabilityError.textContent = '';
+        checkbox.checked = false;
         clearSearchButton.hidden = true;
         renderProducts(menu.products);
         return;
@@ -60,6 +97,8 @@ const setupSearchListener = () => {
       // Non-empty query → search across all products, category is overridden
       selected_cat_products_state = null;
       clearSearchButton.hidden = false;
+      availabilityError.textContent = '';
+      checkbox.checked = false;
       const matches = menu.products.filter(
         (p) =>
           p.nameFa.includes(userInput) ||
@@ -86,6 +125,8 @@ function renderCatTabs() {
   // Create a div container for categories.
   const cats_container_div = document.getElementById('cats-container');
   cats_container_div.innerHTML = '';
+  availabilityError.textContent = '';
+  checkbox.checked = false;
   const ul = document.createElement('ul');
   cats_container_div.appendChild(ul);
   ul.className = 'flex px-1.5 justify-between';
@@ -116,8 +157,6 @@ function renderCatTabs() {
 }
 /*----------------------------------------------------------------------------------------*/
 const renderProducts = (products) => {
-  // Create a div container for all the products
-  let productsDiv = document.getElementById('products');
   productsDiv.innerHTML = '';
   // Create and render a div container and other elements for all the products
   // when page first loaded without changing the category.

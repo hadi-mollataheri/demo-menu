@@ -34,7 +34,7 @@
           </div>
         </div>
 
-        <div id="quick-filters" class="mt-10 flex justify-between">
+        <div id="qFilters-availabilit" class="mt-10 flex justify-between">
           <div id="filters" class="w-1/2">
             <label for="dropdown-options">فیلتر ها</label>
             <select id="dropdown-options" name="filter">
@@ -52,10 +52,10 @@
               <option value="dessert" class="qFilter-item">دسر</option>
             </select>
           </div>
-          <div class="availibility-checkbox" class="w-1/2">
-            <label for="availibility-check">فقط موجود</label>
+          <div class="availability-checkbox" class="w-1/2">
+            <label for="availability-check">فقط موجود</label>
             <input
-              id="availibility-check"
+              id="availability-check"
               type="checkbox"
               name="just-available"
               value="just-available-true"
@@ -69,6 +69,7 @@
         id="products"
         class="grid gap-10 justify-items-center grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
       ></div>
+      <p id="availabilityError"></p>
     </main>
     <footer></footer>
   </body>
