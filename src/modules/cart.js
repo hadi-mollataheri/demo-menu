@@ -28,16 +28,29 @@ export const addToCart = (productId) => {
   }
   // Run save() to save new  cart on localStorage
   // save();
-  console.log(cart);
 };
 
-// addToCart(1);
-addToCart(2);
-addToCart(2);
-
-// * Create setQuantity(productId, qty) function: set to an exact number: specify later that a product should be removed from that cart when it's quantity is zero(removes the line (decide and implement this explicitly)).
+// * Create setQuantity(productId, qty) function:
+// This function handles 2 cases: 1- The user types a number directly in a quantity input field (e.g., types "5" instead of clicking + four times) and 2- The user clicks "−" repeatedly to go from 5 down to 2.
+const setQuantity = (productId, qty) => {
+  // Find the line in the cart whose productId matches. If no line exists, do nothing
+  const itemIndex = cart.findIndex((item) => item.productId === productId);
+  // Reject invalid input. If qty is negative, a non-integer, NaN, or not a number, do nothing and return
+  if (qty < 0 || typeof qty !== 'number') {
+    return;
+  }
+  // Set that line's quantity to exactly qty
+  cart[itemIndex].quantity = qty;
+  // Apply the quantity-0 rule. If qty === 0, remove the line entirely
+  if (cart[itemIndex].quantity === 0) {
+    cart.splice(itemIndex, 1);
+  }
+  // Persist. Call save() so localStorage reflects the new quantity
+  // save();
+};
 
 // * Create removeFormCart(productId) function: delete the product line from state.
+const removeFromCart = (productId) => {};
 
 // * Create clearCart() function: empty everything (useful for testing and for checkout success later).
 
