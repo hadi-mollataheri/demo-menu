@@ -4,13 +4,13 @@
 -When all of those pass in the console, Task 10 is done, and then you move to Task 11 and build the button that calls addToCart()
  */
 
-// * Create a state variable that holds the cart: an array of {productId, quantity}: module-scoped: not exported directly: nothing outside of module can mutate it.
+// Create a state variable that holds the cart: an array of {productId, quantity}: module-scoped: not exported directly: nothing outside of module can mutate it.
 let cart = [];
 // * Create load() helper function: read, parse, validate against menu.json, return a clean cart- cart is restored from storage.
 
 // * Create validate(items) helper function probably inside load(): drop lines whose productId no longer exists
 
-// * Create save() helper function: serialize and write to localStorage- Every mutation writes to localStorage under the namespaced key.
+// Create save() helper function: serialize and write to localStorage- Every mutation writes to localStorage under the namespaced key.
 const save = () => {
   localStorage.setItem('cart', JSON.stringify(cart));
   const testStorage = null;
@@ -18,7 +18,7 @@ const save = () => {
   console.log('savedCart: ', savedCart);
 };
 
-// * Create addToCart(productId) function: increment quantity or add a new line to state. It return new cart.
+// Create addToCart(productId) function: increment quantity or add a new line to state. It return new cart.
 export const addToCart = (productId) => {
   // Check and find the already exiting item in the cart-USE find() so can have direct access to it on cart array
   const existing = cart.find((item) => item.productId === productId);
@@ -33,8 +33,9 @@ export const addToCart = (productId) => {
   // Call save() to save new cart on localStorage
   save();
 };
+// addToCart(1);
 
-// * Create setQuantity(productId, qty) function:
+// Create setQuantity(productId, qty) function:
 // This function handles 2 cases: 1- The user types a number directly in a quantity input field (e.g., types "5" instead of clicking + four times) and 2- The user clicks "−" repeatedly to go from 5 down to 2.
 const setQuantity = (productId, qty) => {
   // Find the line in the cart whose productId matches. If no line exists, do nothing
@@ -52,8 +53,9 @@ const setQuantity = (productId, qty) => {
   // Call save() so localStorage reflects the new quantity
   save();
 };
+// setQuantity(1, 3);
 
-// *  Create removeFormCart(productId) function: delete the product line from state.
+// Create removeFormCart(productId) function: delete the product line from state.
 const removeFromCart = (productId) => {
   const itemIndex = cart.findIndex((item) => item.productId === productId);
   cart.splice(itemIndex, 1);
@@ -63,6 +65,11 @@ const removeFromCart = (productId) => {
 // * Create clearCart() function: empty everything (useful for testing and for checkout success later).
 
 // * Create getCart() function: returns the current cart (a copy, so callers can't mutate internal state).
+const getCart = () => {
+  const cartCopy = cart;
+  console.log('cartCopy: ', cartCopy);
+  return cartCopy;
+};
 
 // * Create getCartCount() function: sum of quantities (for the badge)- returns sum of quantities, not number of lines.
 
