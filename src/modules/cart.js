@@ -12,8 +12,12 @@ let cart = [];
 
 // * Create save() helper function: serialize and write to localStorage- Every mutation writes to localStorage under the namespaced key.
 const save = () => {
-  localStorage.setItem('cart', cart);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  const testStorage = null;
+  const savedCart = JSON.parse(localStorage.getItem('cart'));
+  console.log('savedCart: ', savedCart);
 };
+
 // * Create addToCart(productId) function: increment quantity or add a new line to state. It return new cart.
 export const addToCart = (productId) => {
   // Check and find the already exiting item in the cart-USE find() so can have direct access to it on cart array
@@ -26,8 +30,8 @@ export const addToCart = (productId) => {
     // Otherwise add the new object with productId and quantity of one
     cart.push({ productId, quantity: 1 });
   }
-  // Run save() to save new  cart on localStorage
-  // save();
+  // Call save() to save new cart on localStorage
+  save();
 };
 
 // * Create setQuantity(productId, qty) function:
@@ -45,12 +49,16 @@ const setQuantity = (productId, qty) => {
   if (cart[itemIndex].quantity === 0) {
     cart.splice(itemIndex, 1);
   }
-  // Persist. Call save() so localStorage reflects the new quantity
-  // save();
+  // Call save() so localStorage reflects the new quantity
+  save();
 };
 
-// * Create removeFormCart(productId) function: delete the product line from state.
-const removeFromCart = (productId) => {};
+// *  Create removeFormCart(productId) function: delete the product line from state.
+const removeFromCart = (productId) => {
+  const itemIndex = cart.findIndex((item) => item.productId === productId);
+  cart.splice(itemIndex, 1);
+  save();
+};
 
 // * Create clearCart() function: empty everything (useful for testing and for checkout success later).
 
