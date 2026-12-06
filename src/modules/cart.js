@@ -72,6 +72,24 @@ const getCart = () => {
 };
 
 // * Create getCartCount() function: sum of quantities (for the badge)- returns sum of quantities, not number of lines.
+const getCartCount = () => {
+  // Create a total quantity accumulator variable
+  let totalQuantity = 0;
+  // Access the quantity of the cart items
+  // If there is any item in the cart
+  if (cart.length > 0) {
+    // Loop throw the cart items and add each quantity of them to the accumulator
+    cart.forEach((item) => {
+      totalQuantity += item.quantity;
+    });
+  } else {
+    console.warn('Cart is empty!, So There Is No Cart Count!');
+    return;
+  }
+  // Return accumulator
+  return totalQuantity;
+};
+getCartCount();
 
 // Create getCartTotal() function: sum of price × quantity (for the footer)- returns correct Toman sum, computed from menu.json prices.
 const getCartTotal = () => {
