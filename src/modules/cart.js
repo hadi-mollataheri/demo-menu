@@ -51,8 +51,13 @@ const setQuantity = (productId, qty) => {
   if (cart[itemIndex].quantity === 0) {
     cart.splice(itemIndex, 1);
   }
-  // Call save() so localStorage reflects the new quantity
-  save();
+  if (cart.length > 0) {
+    // If cart is not empty call save() so localStorage reflects the new quantity
+    save();
+    // Else if cart is empty remove cart from localStorage
+  } else {
+    localStorage.removeItem('cart');
+  }
 };
 
 // Create removeFormCart(productId) function: delete the product line from state.
@@ -62,7 +67,13 @@ const removeFromCart = (productId) => {
   save();
 };
 
-// * Create clearCart() function: empty everything (useful for testing and for checkout success later).
+// Create clearCart() function: empty everything (useful for testing and for checkout success later).
+const clearCart = () => {
+  // Reset cart
+  cart = [];
+  // Remove cart from localStorage
+  localStorage.removeItem('cart');
+};
 
 // Create getCart() function: returns the current cart (a copy, so callers can't mutate internal state).
 const getCart = () => {
@@ -71,7 +82,7 @@ const getCart = () => {
   return cartCopy;
 };
 
-// * Create getCartCount() function: sum of quantities (for the badge)- returns sum of quantities, not number of lines.
+// Create getCartCount() function: sum of quantities (for the badge)- returns sum of quantities, not number of lines.
 const getCartCount = () => {
   // Create a total quantity accumulator variable
   let totalQuantity = 0;
@@ -89,7 +100,6 @@ const getCartCount = () => {
   // Return accumulator
   return totalQuantity;
 };
-getCartCount();
 
 // Create getCartTotal() function: sum of price × quantity (for the footer)- returns correct Toman sum, computed from menu.json prices.
 const getCartTotal = () => {
