@@ -8,9 +8,33 @@ import menu from '../data/menu.json';
 
 // Create a state variable that holds the cart: an array of {productId, quantity}: module-scoped: not exported directly: nothing outside of module can mutate it.
 let cart = [];
-// * Create load() helper function: read, parse, validate against menu.json, return a clean cart- cart is restored from storage.
 
-// * Create validate(items) helper function probably inside load(): drop lines whose productId no longer exists
+// * Create validate() helper function probably inside load(): drop lines from cart, whose productId no longer exists
+// Loop throw cart item's productIds and menu products ids
+const validate = () => {
+  const validatedCart = [];
+  for (let i = 0; i < cart.length; i++) {
+    for (let j = 0; j < menu.products.length; j++) {
+      // If cart item productId was equal to menu product id
+      if (cart[i].productId === menu.products[j].id) {
+        // Add that cart item to new validated cart because it is present in the menu products
+        validatedCart.push(cart[i]);
+      }
+    }
+  }
+  cart = validatedCart;
+  save();
+};
+
+// * Create load() helper function: read, parse, validate against menu.json, return a clean cart- cart is restored from storage.
+const load = () => {
+  if (cart.length > 0) {
+    validate();
+    return localStorage.getItem('cart');
+  } else {
+    localStorage.removeItem('cart');
+  }
+};
 
 // Create save() helper function: serialize and write to localStorage- Every mutation writes to localStorage under the namespaced key.
 const save = () => {
