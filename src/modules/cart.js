@@ -9,39 +9,48 @@ import menu from '../data/menu.json';
 // Create a state variable that holds the cart: an array of {productId, quantity}: module-scoped: not exported directly: nothing outside of module can mutate it.
 let cart = [];
 
-// * Create validate() helper function probably inside load(): drop lines from cart, whose productId no longer exists
-// Loop throw cart item's productIds and menu products ids
+// Create validate() helper function probably inside load(): drop lines from cart, whose productId no longer exists
 const validate = () => {
   const validatedCart = [];
-  for (let i = 0; i < cart.length; i++) {
-    for (let j = 0; j < menu.products.length; j++) {
-      // If cart item productId was equal to menu product id
-      if (cart[i].productId === menu.products[j].id) {
-        // Add that cart item to new validated cart because it is present in the menu products
-        validatedCart.push(cart[i]);
-      }
-    }
+  // Create a valid uniq collection of menu products IDs using Set(), this will change array created by map() to a uniq collection: Set { 'p1', 'p2', 'p3' }
+  const validIDs = new Set(menu.products.map((product) => product.id));
+  // Create a new cleaned cart with items in it that only their ID is in the validIDs also
+  validatedCart = cart.filter((item) => validIDs.has(item.productId));
+  // If anything change between the cart and validatedCart then run the save
+  if (cart.length !== validatedCart.length) {
+    cart = validatedCart;
+    save();
   }
-  cart = validatedCart;
-  save();
 };
 
-// * Create load() helper function: read, parse, validate against menu.json, return a clean cart- cart is restored from storage.
+// Create load() helper function: load() runs once at module load : read the stored JSON, parse it, validate it against the menu, assign the result to cart, handle corrupt data.
+// This function job is validation(change and bug handling) and later is gonna use online data so I use try...catch
 const load = () => {
-  if (cart.length > 0) {
+  try {
+    // Handle and Read the stored JSON in the cart when page loads
+    const rawCart = localStorage.getItem('cart');
+    // If there is not a saved cart then do nothing and cart stays empty as we defined it. User did not add anything to the cart yet.
+    if (!rawCart) return;
+
+    // If there is saved cart, parse it
+    const parsedCart = JSON.parse(rawCart);
+    // If parsed cart is corrupted(not an legit array) return and do nothing because in above line error passed to catch and then cart got reset.
+    if (Array.isArray(parsedCart)) return;
+    // If parsed array is correct, assign to the cart
+    cart = parsedCart;
+    // Validate the cart against the menu products so when page loads, if there is an item in the cart, items will be shown clean and valid.
     validate();
-    return localStorage.getItem('cart');
-  } else {
-    localStorage.removeItem('cart');
+  } catch {
+    // localStorage.getItem *throws* (storage disabled) or JSON.parse(raw) *throws* (corrupt JSON) -> start(reset) empty cart
+    cart = [];
   }
 };
+// run once, at module load
+load();
 
 // Create save() helper function: serialize and write to localStorage- Every mutation writes to localStorage under the namespaced key.
 const save = () => {
   localStorage.setItem('cart', JSON.stringify(cart));
-  const testStorage = null;
-  const savedCart = JSON.parse(localStorage.getItem('cart'));
-  console.log('savedCart: ', savedCart);
 };
 
 // Create addToCart(productId) function: increment quantity or add a new line to state. It return new cart.
