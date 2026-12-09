@@ -6,7 +6,7 @@ export const createProductCards = (product) => {
   const div = document.createElement('div');
   div.dataset.category = product.categoryId;
   div.className =
-    'product flex flex-col items-center leading-10 bg-gray-200 rounded-xl p-2.5';
+    'product flex h-137.5 flex-col items-center justify-between bg-gray-200 rounded-xl p-2.5';
 
   const h2 = document.createElement('h2');
   h2.textContent = product.nameFa;
@@ -15,7 +15,7 @@ export const createProductCards = (product) => {
 
   const image = document.createElement('img');
   image.src = product.image;
-  image.className = 'w-64 h-64 object-cover my-3 rounded';
+  image.className = 'w-64 h-64 object-cover rounded';
   div.appendChild(image);
 
   const description_p = document.createElement('p');
@@ -32,7 +32,7 @@ export const createProductCards = (product) => {
     a.href = category ? `#${category.id}` : '#';
     a.textContent = tag;
 
-    a.style.margin = '5px';
+    a.style.margin = '';
     a.style.color = 'blue';
     a.style.textDecoration = 'underline';
     // TODO: Replace above styles with tailwind style
@@ -45,6 +45,12 @@ export const createProductCards = (product) => {
   availability_p.textContent = product.available ? 'موجود' : 'ناموجود';
   availability_p.className = `${product.available ? 'text-green-700' : 'text-red-600'}`;
   div.appendChild(availability_p);
+  // Add addToCartButton
+  const addToCartButton = document.createElement('button');
+  addToCartButton.textContent = 'افزودن به سبد خرید';
+  addToCartButton.disabled = product.available ? true : false;
+  addToCartButton.className = `cursor-pointer rounded bg-amber-600 p-2 hover:bg-amber-500 text-white ${product.available ? '' : 'bg-gray-500 hover:bg-gray-500'}`;
+  div.appendChild(addToCartButton);
 
   return div;
 };

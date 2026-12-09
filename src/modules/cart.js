@@ -1,9 +1,3 @@
-/* 
--No HTML in the module; it works with zero DOM elements present
--The data layer and the UI layer are different things, built in that order, tested independently.
--When all of those pass in the console, Task 10 is done, and then you move to Task 11 and build the button that calls addToCart()
- */
-
 import menu from '../data/menu.json';
 
 // Create a state variable that holds the cart: an array of {productId, quantity}: module-scoped: not exported directly: nothing outside of module can mutate it.
