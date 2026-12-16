@@ -64,14 +64,33 @@
         </div>
       </nav>
     </header>
-    <main class="max-w-5xl mx-auto my-15">
+    <main class="max-w-5xl mx-auto my-15 flex flex-col items-center">
+      <div id="cart-drawer-container">
+        <div id="cart-header" class="flex justify-between items-center mb-15 border-b-3 pb-5">
+          <p class="w-1/2 text-xl font-bold">سبد خرید</p>
+          <img
+            id="close-cart-button"
+            src="./src/assets/images/close.png"
+            class="w-8 place-self-end"
+          />
+        </div>
+      </div>
       <div
         id="products"
         class="grid gap-10 justify-items-center grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
       ></div>
       <p id="availabilityError"></p>
     </main>
-    <footer></footer>
+    <footer>
+      <!-- Shopping cart icon -->
+      <img
+        id="shopping-cart-icon"
+        src="./src/assets/images/basket.svg"
+        aria-label="Shopping Cart"
+        width="40px"
+      />
+      <!-- --- -->
+    </footer>
   </body>
 </html>
 

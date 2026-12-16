@@ -1,5 +1,6 @@
 import { formatPrice } from '../utils/format';
 import menu from '../data/menu.json';
+import { addToCart } from '../features/cart';
 
 export const createProductCards = (product) => {
   // Product div.
@@ -45,11 +46,16 @@ export const createProductCards = (product) => {
   availability_p.textContent = product.available ? 'موجود' : 'ناموجود';
   availability_p.className = `${product.available ? 'text-green-700' : 'text-red-600'}`;
   div.appendChild(availability_p);
+
   // Add addToCartButton
   const addToCartButton = document.createElement('button');
   addToCartButton.textContent = 'افزودن به سبد خرید';
-  addToCartButton.disabled = product.available ? true : false;
+  addToCartButton.disabled = product.available ? false : true;
   addToCartButton.className = `cursor-pointer rounded bg-amber-600 p-2 hover:bg-amber-500 text-white ${product.available ? '' : 'bg-gray-500 hover:bg-gray-500'}`;
+  const handleAddToCart_button = () => {
+    addToCart(product.id);
+  };
+  addToCartButton.addEventListener('click', handleAddToCart_button);
   div.appendChild(addToCartButton);
 
   return div;

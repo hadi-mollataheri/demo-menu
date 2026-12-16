@@ -1,0 +1,68 @@
+import { getCart } from '../features/cart';
+import menu from '../data/menu.json';
+import { formatPrice } from '../utils/format';
+import minusSign from '../assets/images/minus2.png';
+import plusSign from '../assets/images/plus2.png';
+import closeIcon from '../assets/images/close.png';
+
+let showCart = false;
+const cart = getCart();
+
+const cartDrawer_div = document.getElementById('cart-drawer-container');
+cartDrawer_div.className =
+  'absolute top-50 w-[90vw] px-5 pt-12 min-h-[85vh] max-h-[90vh] bg-amber-500 opacity-95 rounded-2xl';
+const cartIcon = document.getElementById('shopping-cart-icon');
+
+const handleCartIconClick = () => {
+  showCart = !showCart;
+  console.log(showCart);
+};
+cartIcon.addEventListener('click', handleCartIconClick);
+
+const cartIDs = new Set(cart.map((item) => item.productId));
+const cartProducts = menu.products.filter((product) => cartIDs.has(product.id));
+console.log('cart products: ', cartProducts);
+
+cartProducts.forEach((product) => {
+  const div = document.createElement('div');
+  div.dataset.category = product.categoryId;
+  div.className = 'mb-20  grid grid-cols-2';
+  cartDrawer_div.appendChild(div);
+
+  const image = document.createElement('img');
+  image.src = product.image;
+  image.className = 'w-30 h-30 mb-10 object-cover rounded';
+  div.appendChild(image);
+
+  const h2 = document.createElement('h2');
+  h2.textContent = product.nameFa;
+  h2.className = 'font-bold text-lg';
+  div.appendChild(h2);
+  /* --------------------------------------------------------------------------- */
+  const quantity_div = document.createElement('div');
+  quantity_div.className = 'flex justify-between items-center w-28';
+
+  const increase_button = document.createElement('img');
+  increase_button.src = plusSign;
+  increase_button.className = 'w-5 h-5 ';
+
+  const decrease_button = document.createElement('img');
+  decrease_button.src = minusSign;
+  decrease_button.className = 'w-5 h-5';
+
+  const quantity_p = document.createElement('p');
+  const cartItem = cart.find((item) => item.productId === product.id);
+  quantity_p.textContent = cartItem.quantity;
+  quantity_p.className = 'font-semibold text-lg';
+
+  quantity_div.appendChild(increase_button);
+  quantity_div.appendChild(quantity_p);
+  quantity_div.appendChild(decrease_button);
+
+  div.appendChild(quantity_div);
+  /* --------------------------------------------------------------------------- */
+  const price_p = document.createElement('p');
+  price_p.textContent = formatPrice(product.price * cartItem.quantity);
+  price_p.className = 'font-semibold text- justify-self-end';
+  div.appendChild(price_p);
+});

@@ -5,11 +5,10 @@ let cart = [];
 
 // Create validate() helper function probably inside load(): drop lines from cart, whose productId no longer exists
 const validate = () => {
-  const validatedCart = [];
   // Create a valid uniq collection of menu products IDs using Set(), this will change array created by map() to a uniq collection: Set { 'p1', 'p2', 'p3' }
   const validIDs = new Set(menu.products.map((product) => product.id));
   // Create a new cleaned cart with items in it that only their ID is in the validIDs also
-  validatedCart = cart.filter((item) => validIDs.has(item.productId));
+  const validatedCart = cart.filter((item) => validIDs.has(item.productId));
   // If anything change between the cart and validatedCart then run the save
   if (cart.length !== validatedCart.length) {
     cart = validatedCart;
@@ -29,7 +28,7 @@ const load = () => {
     // If there is saved cart, parse it
     const parsedCart = JSON.parse(rawCart);
     // If parsed cart is corrupted(not an legit array) return and do nothing because in above line error passed to catch and then cart got reset.
-    if (Array.isArray(parsedCart)) return;
+    if (!Array.isArray(parsedCart)) return;
     // If parsed array is correct, assign to the cart
     cart = parsedCart;
     // Validate the cart against the menu products so when page loads, if there is an item in the cart, items will be shown clean and valid.
@@ -39,13 +38,14 @@ const load = () => {
     cart = [];
   }
 };
-// run once, at module load
-load();
 
 // Create save() helper function: serialize and write to localStorage- Every mutation writes to localStorage under the namespaced key.
 const save = () => {
   localStorage.setItem('cart', JSON.stringify(cart));
 };
+
+// Create getCart() function: returns the current cart (a copy, so callers can't mutate internal state).
+export const getCart = () => cart.map((item) => ({ ...item }));
 
 // Create addToCart(productId) function: increment quantity or add a new line to state. It return new cart.
 export const addToCart = (productId) => {
@@ -102,13 +102,6 @@ const clearCart = () => {
   localStorage.removeItem('cart');
 };
 
-// Create getCart() function: returns the current cart (a copy, so callers can't mutate internal state).
-const getCart = () => {
-  const cartCopy = cart;
-  console.log('cartCopy: ', cartCopy);
-  return cartCopy;
-};
-
 // Create getCartCount() function: sum of quantities (for the badge)- returns sum of quantities, not number of lines.
 const getCartCount = () => {
   // Create a total quantity accumulator variable
@@ -144,3 +137,6 @@ const getCartTotal = () => {
   }
   return new Intl.NumberFormat('fa-IR').format(total);
 };
+
+// run once, at module load
+load();
