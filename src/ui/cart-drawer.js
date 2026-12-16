@@ -8,17 +8,16 @@ import closeIcon from '../assets/images/close.png';
 let showCart = false;
 const cart = getCart();
 
-const cartIcon = document.getElementById('shopping-cart-icon');
-const handleCartIconClick = () => {
-  showCart = true;
-  renderCart();
-};
-cartIcon.addEventListener('click', handleCartIconClick);
-
+/* -----------------------------------CART RENDER FUNCTION---------------------------------------- */
 const renderCart = () => {
   const cartDrawer_div = document.getElementById('cart-drawer-container');
   cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 w-[90vw] px-5 pt-12 min-h-[85vh] max-h-[90vh] bg-amber-500 opacity-95 rounded-2xl'} `;
-
+  /* ---------------------------------RESET & STOP RENDERING(EDGE CASE)------------------------------------------ */
+  if (!showCart) {
+    cartDrawer_div.innerHTML = null;
+    return;
+  }
+  /* ---------------------------------CART HEADER------------------------------------------ */
   const cartHeader = document.createElement('div');
   cartHeader.className =
     'flex justify-between items-center mb-15 border-b-3 pb-5';
@@ -37,7 +36,7 @@ const renderCart = () => {
     showCart = false;
     renderCart();
   });
-
+  /* -------------------------------------CART BODY-------------------------------------- */
   const cartIDs = new Set(cart.map((item) => item.productId));
   const cartProducts = menu.products.filter((product) =>
     cartIDs.has(product.id),
@@ -59,14 +58,14 @@ const renderCart = () => {
     h2.textContent = product.nameFa;
     h2.className = 'font-bold text-lg';
     div.appendChild(h2);
-    /* --------------------------------------------------------------------------- */
+
     const quantity_div = document.createElement('div');
     quantity_div.className = 'flex justify-between items-center w-28';
-
+    // TODO: Add logic
     const increase_button = document.createElement('img');
     increase_button.src = plusSign;
     increase_button.className = 'w-5 h-5 ';
-
+    // TODO: Add logic
     const decrease_button = document.createElement('img');
     decrease_button.src = minusSign;
     decrease_button.className = 'w-5 h-5';
@@ -81,10 +80,17 @@ const renderCart = () => {
     quantity_div.appendChild(decrease_button);
 
     div.appendChild(quantity_div);
-    /* --------------------------------------------------------------------------- */
+
     const price_p = document.createElement('p');
     price_p.textContent = formatPrice(product.price * cartItem.quantity);
     price_p.className = 'font-semibold text- justify-self-end';
     div.appendChild(price_p);
   });
 };
+/* -----------------------------------CART ICON---------------------------------------- */
+const cartIcon = document.getElementById('shopping-cart-icon');
+const handleCartIconClick = () => {
+  showCart = true;
+  renderCart();
+};
+cartIcon.addEventListener('click', handleCartIconClick);
