@@ -1,4 +1,4 @@
-import { getCart } from '../features/cart';
+import { getCart, addToCart, setQuantity } from '../features/cart';
 import menu from '../data/menu.json';
 import { formatPrice } from '../utils/format';
 import minusSign from '../assets/images/minus2.png';
@@ -24,7 +24,7 @@ export const renderCart = () => {
   cartTitle.className = 'text-xl font-bold';
 
   const closeCartIcon = document.createElement('img');
-  closeCartIcon.className = 'w-8';
+  closeCartIcon.className = 'w-8 cursor-pointer';
   closeCartIcon.src = closeIcon;
 
   cartHeader.appendChild(cartTitle);
@@ -43,6 +43,8 @@ export const renderCart = () => {
   console.log('cart products: ', cartProducts);
 
   cartProducts.forEach((product) => {
+    const cartItem = cart.find((item) => item.productId === product.id);
+
     const div = document.createElement('div');
     div.dataset.category = product.categoryId;
     div.className = 'mb-20  grid grid-cols-2';
@@ -60,17 +62,24 @@ export const renderCart = () => {
 
     const quantity_div = document.createElement('div');
     quantity_div.className = 'flex justify-between items-center w-28';
-    // TODO: Add logic
+    
     const increase_button = document.createElement('img');
     increase_button.src = plusSign;
-    increase_button.className = 'w-5 h-5 ';
-    // TODO: Add logic
+    increase_button.className = 'w-5 h-5 cursor-pointer';
+    increase_button.addEventListener('click', () => {
+      addToCart(product.id);
+      renderCart();
+    });
+
     const decrease_button = document.createElement('img');
     decrease_button.src = minusSign;
-    decrease_button.className = 'w-5 h-5';
+    decrease_button.className = 'w-5 h-5 cursor-pointer';
+    decrease_button.addEventListener('click', () => {
+      setQuantity(product.id, cartItem.quantity);
+      renderCart();
+    });
 
     const quantity_p = document.createElement('p');
-    const cartItem = cart.find((item) => item.productId === product.id);
     quantity_p.textContent = cartItem.quantity;
     quantity_p.className = 'font-semibold text-lg';
 

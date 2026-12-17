@@ -64,7 +64,7 @@ export const addToCart = (productId) => {
 
 // Create setQuantity(productId, qty) function:
 // This function handles 2 cases: 1- The user types a number directly in a quantity input field (e.g., types "5" instead of clicking + four times) and 2- The user clicks "−" repeatedly to go from 5 down to 2.
-const setQuantity = (productId, qty) => {
+export const setQuantity = (productId, qty) => {
   // Find the line in the cart whose productId matches. If no line exists, do nothing
   const itemIndex = cart.findIndex((item) => item.productId === productId);
   // Reject invalid input. If qty is negative, a non-integer, NaN, or not a number, do nothing and return
@@ -73,12 +73,16 @@ const setQuantity = (productId, qty) => {
   }
   // Set that line's quantity to exactly qty
   cart[itemIndex].quantity = qty;
-  // Apply the quantity-0 rule. If qty === 0, remove the line entirely
+  // If  the quantity of the item is not zero decrement one from it
+  if (cart[itemIndex].quantity !== 0) {
+    cart[itemIndex].quantity -= 1;
+  }
+  // If qty === 0, remove the line entirely. Apply the quantity-0 rule
   if (cart[itemIndex].quantity === 0) {
     cart.splice(itemIndex, 1);
   }
+  // If cart is not empty call save() so localStorage reflects the new quantity
   if (cart.length > 0) {
-    // If cart is not empty call save() so localStorage reflects the new quantity
     save();
     // Else if cart is empty remove cart from localStorage
   } else {
