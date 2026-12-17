@@ -6,24 +6,23 @@ import plusSign from '../assets/images/plus2.png';
 import closeIcon from '../assets/images/close.png';
 
 let showCart = false;
-const cart = getCart();
 
 /* -----------------------------------CART RENDER FUNCTION---------------------------------------- */
-const renderCart = () => {
+export const renderCart = () => {
+  const cart = getCart();
   const cartDrawer_div = document.getElementById('cart-drawer-container');
   cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 w-[90vw] px-5 pt-12 min-h-[85vh] max-h-[90vh] bg-amber-500 opacity-95 rounded-2xl'} `;
   /* ---------------------------------RESET & STOP RENDERING(EDGE CASE)------------------------------------------ */
-  if (!showCart) {
-    cartDrawer_div.innerHTML = null;
-    return;
-  }
+  cartDrawer_div.innerHTML = null;
   /* ---------------------------------CART HEADER------------------------------------------ */
   const cartHeader = document.createElement('div');
   cartHeader.className =
     'flex justify-between items-center mb-15 border-b-3 pb-5';
+
   const cartTitle = document.createElement('p');
   cartTitle.textContent = 'سبد خرید';
   cartTitle.className = 'text-xl font-bold';
+
   const closeCartIcon = document.createElement('img');
   closeCartIcon.className = 'w-8';
   closeCartIcon.src = closeIcon;

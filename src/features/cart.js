@@ -1,5 +1,4 @@
 import menu from '../data/menu.json';
-
 // Create a state variable that holds the cart: an array of {productId, quantity}: module-scoped: not exported directly: nothing outside of module can mutate it.
 let cart = [];
 
