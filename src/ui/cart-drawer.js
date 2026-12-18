@@ -9,6 +9,7 @@ import { formatPrice } from '../utils/format';
 import minusSign from '../assets/images/minus2.png';
 import plusSign from '../assets/images/plus2.png';
 import closeIcon from '../assets/images/close.png';
+import disposal from '../assets/images/disposal.png';
 
 let showCart = false;
 
@@ -83,15 +84,15 @@ export const renderCart = () => {
 
     const increase_button = document.createElement('img');
     increase_button.src = plusSign;
-    increase_button.className = 'w-5 h-5 cursor-pointer';
+    increase_button.className = 'w-6.25 h-6.25 cursor-pointer';
     increase_button.addEventListener('click', () => {
       addToCart(product.id);
       renderCart();
     });
 
     const decrease_button = document.createElement('img');
-    decrease_button.src = minusSign;
-    decrease_button.className = 'w-5 h-5 cursor-pointer';
+    decrease_button.src = cartItem.quantity === 1 ? disposal : minusSign;
+    decrease_button.className = 'w-6.25 h-6.25 cursor-pointer';
     decrease_button.addEventListener('click', () => {
       setQuantity(product.id, cartItem.quantity);
       renderCart();
@@ -99,7 +100,7 @@ export const renderCart = () => {
 
     const quantity_p = document.createElement('p');
     quantity_p.textContent = cartItem.quantity;
-    quantity_p.className = 'font-semibold text-lg';
+    quantity_p.className = 'font-bold text-lg';
 
     quantity_div.appendChild(increase_button);
     quantity_div.appendChild(quantity_p);
