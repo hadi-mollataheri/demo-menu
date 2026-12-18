@@ -91,10 +91,16 @@ export const setQuantity = (productId, qty) => {
 };
 
 // Create removeFormCart(productId) function: delete the product line from state.
-const removeFromCart = (productId) => {
+export const removeFromCart = (productId) => {
   const itemIndex = cart.findIndex((item) => item.productId === productId);
   cart.splice(itemIndex, 1);
-  save();
+  // If cart is not empty call save() so localStorage reflects the new quantity
+  if (cart.length > 0) {
+    save();
+    // Else if cart is empty remove cart from localStorage
+  } else {
+    localStorage.removeItem('cart');
+  }
 };
 
 // Create clearCart() function: empty everything (useful for testing and for checkout success later).

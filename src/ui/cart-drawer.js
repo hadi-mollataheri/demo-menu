@@ -1,4 +1,9 @@
-import { getCart, addToCart, setQuantity } from '../features/cart';
+import {
+  getCart,
+  addToCart,
+  setQuantity,
+  removeFromCart,
+} from '../features/cart';
 import menu from '../data/menu.json';
 import { formatPrice } from '../utils/format';
 import minusSign from '../assets/images/minus2.png';
@@ -55,14 +60,27 @@ export const renderCart = () => {
     image.className = 'w-30 h-30 mb-10 object-cover rounded';
     div.appendChild(image);
 
+    const header_remove_container = document.createElement('div');
+    header_remove_container.className = 'flex justify-between items-start';
+    div.appendChild(header_remove_container);
+
     const h2 = document.createElement('h2');
     h2.textContent = product.nameFa;
     h2.className = 'font-bold text-lg';
-    div.appendChild(h2);
+    header_remove_container.appendChild(h2);
+
+    const remove_button = document.createElement('button');
+    remove_button.textContent = 'حذف';
+    remove_button.className = 'text-red-600 font-bold cursor-pointer';
+    remove_button.addEventListener('click', () => {
+      removeFromCart(product.id);
+      renderCart();
+    });
+    header_remove_container.appendChild(remove_button);
 
     const quantity_div = document.createElement('div');
     quantity_div.className = 'flex justify-between items-center w-28';
-    
+
     const increase_button = document.createElement('img');
     increase_button.src = plusSign;
     increase_button.className = 'w-5 h-5 cursor-pointer';
