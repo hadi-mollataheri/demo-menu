@@ -18,7 +18,7 @@ let showCart = false;
 export const renderCart = () => {
   const cart = getCart();
   const cartDrawer_div = document.getElementById('cart-drawer-container');
-  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-amber-500 opacity-95 rounded-2xl py-10 flex flex-col justify-between'} `;
+  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-amber-500 rounded-2xl py-10 flex flex-col justify-between'} `;
   /* ---------------------------------RESET & STOP RENDERING(EDGE CASE)------------------------------------------ */
   cartDrawer_div.innerHTML = null;
   /* ---------------------------------CART HEADER------------------------------------------ */
@@ -54,7 +54,7 @@ export const renderCart = () => {
 
     const div = document.createElement('div');
     div.dataset.category = product.categoryId;
-    div.className = 'mb-20  grid grid-cols-2';
+    div.className = 'mb-25  grid grid-cols-2';
     cartDrawer_div.appendChild(div);
 
     const image = document.createElement('img');
@@ -127,7 +127,14 @@ export const renderCart = () => {
   const totalPrice = document.createElement('p');
   totalPrice.textContent = `تومان ${getCartTotal()}`;
   total_div.appendChild(totalPrice);
+  /* -----------------------------------PLACE AN ORDER---------------------------------------- */
+  const placeOrder_button = document.createElement('button');
+  placeOrder_button.textContent = 'ثبت سفارش';
+  placeOrder_button.className =
+    'p-4 bg-amber-900 text-white align-middle mx-auto rounded-xl mt-8.5 cursor-pointer hover:bg-amber-800 active:bg-amber-900';
+  cartDrawer_div.appendChild(placeOrder_button);
 };
+
 /* -----------------------------------CART ICON---------------------------------------- */
 const cartIcon = document.getElementById('shopping-cart-icon');
 const handleCartIconClick = () => {
