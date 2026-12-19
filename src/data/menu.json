@@ -42,7 +42,7 @@
       "price": 120000,
       "description": "اسپرسو همراه با شیر داغ",
       "image": "src/assets/images/cappuccino.jpg",
-      "available": true,
+      "available": false,
       "tags": ["قهوه"]
     },
     {
@@ -53,7 +53,7 @@
       "price": 150000,
       "description": "سبک کلاسیک نیویورکی",
       "image": "/src/assets/images/cheesecake.jpg",
-      "available": false,
+      "available": true,
       "tags": ["دسر"]
     }
   ]

@@ -17,7 +17,7 @@ let showCart = false;
 export const renderCart = () => {
   const cart = getCart();
   const cartDrawer_div = document.getElementById('cart-drawer-container');
-  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 w-[90vw] px-5 pt-12 min-h-[85vh] max-h-[90vh] bg-amber-500 opacity-95 rounded-2xl'} `;
+  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-amber-500 opacity-95 rounded-2xl'} `;
   /* ---------------------------------RESET & STOP RENDERING(EDGE CASE)------------------------------------------ */
   cartDrawer_div.innerHTML = null;
   /* ---------------------------------CART HEADER------------------------------------------ */
@@ -69,7 +69,7 @@ export const renderCart = () => {
     h2.textContent = product.nameFa;
     h2.className = 'font-bold text-lg';
     header_remove_container.appendChild(h2);
-
+    // FIX style: vertically not align with h2
     const remove_button = document.createElement('button');
     remove_button.textContent = 'حذف';
     remove_button.className = 'text-red-600 font-bold cursor-pointer';

@@ -52,7 +52,7 @@ export const createProductCards = (product) => {
   const addToCartButton = document.createElement('button');
   addToCartButton.textContent = 'افزودن به سبد خرید';
   addToCartButton.disabled = product.available ? false : true;
-  addToCartButton.className = `cursor-pointer rounded bg-amber-600 p-2 hover:bg-amber-500 active:bg-amber-600 text-white ${product.available ? '' : 'bg-gray-500 hover:bg-gray-500'}`;
+  addToCartButton.className = `cursor-pointer rounded bg-amber-600 p-2 hover:bg-amber-500 active:bg-amber-600 text-white ${product.available ? '' : 'bg-gray-500 hover:bg-gray-500 active:bg-gray-500'}`;
   const handleAddToCart_button = () => {
     addToCart(product.id);
     renderCart();
