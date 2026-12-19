@@ -3,6 +3,7 @@ import {
   addToCart,
   setQuantity,
   removeFromCart,
+  getCartTotal,
 } from '../features/cart';
 import menu from '../data/menu.json';
 import { formatPrice } from '../utils/format';
@@ -17,7 +18,7 @@ let showCart = false;
 export const renderCart = () => {
   const cart = getCart();
   const cartDrawer_div = document.getElementById('cart-drawer-container');
-  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-amber-500 opacity-95 rounded-2xl'} `;
+  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-amber-500 opacity-95 rounded-2xl py-10 flex flex-col justify-between'} `;
   /* ---------------------------------RESET & STOP RENDERING(EDGE CASE)------------------------------------------ */
   cartDrawer_div.innerHTML = null;
   /* ---------------------------------CART HEADER------------------------------------------ */
@@ -114,6 +115,18 @@ export const renderCart = () => {
     price_p.className = 'font-semibold text- justify-self-end';
     div.appendChild(price_p);
   });
+  /* -----------------------------------TOTAL PRICE---------------------------------------- */
+  const total_div = document.createElement('div');
+  total_div.className = 'flex justify-between font-bold text-xl';
+  cartDrawer_div.appendChild(total_div);
+
+  const totalPrice_text = document.createElement('p');
+  totalPrice_text.textContent = ' مجموع قیمت:';
+  total_div.appendChild(totalPrice_text);
+
+  const totalPrice = document.createElement('p');
+  totalPrice.textContent = `تومان ${getCartTotal()}`;
+  total_div.appendChild(totalPrice);
 };
 /* -----------------------------------CART ICON---------------------------------------- */
 const cartIcon = document.getElementById('shopping-cart-icon');

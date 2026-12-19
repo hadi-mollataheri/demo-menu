@@ -131,7 +131,7 @@ const getCartCount = () => {
 };
 
 // Create getCartTotal() function: sum of price × quantity (for the footer)- returns correct Toman sum, computed from menu.json prices.
-const getCartTotal = () => {
+export const getCartTotal = () => {
   // Create an accumulator variable
   let total = 0;
   // Find every cart item's productId
