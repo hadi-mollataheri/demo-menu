@@ -69,10 +69,11 @@ export const renderCart = () => {
     h2.textContent = product.nameFa;
     h2.className = 'font-bold text-lg';
     header_remove_container.appendChild(h2);
-    // FIX style: vertically not align with h2
+
     const remove_button = document.createElement('button');
     remove_button.textContent = 'حذف';
-    remove_button.className = 'text-red-600 font-bold cursor-pointer';
+    remove_button.className =
+      'text-red-600 underline font-bold cursor-pointer ';
     remove_button.addEventListener('click', () => {
       removeFromCart(product.id);
       renderCart();
@@ -97,7 +98,7 @@ export const renderCart = () => {
       setQuantity(product.id, cartItem.quantity);
       renderCart();
     });
-
+    // NOTICE: *If needed setQuantity is written a way that user can type the quantity. IN THAT CASE quantity_p should change with input.*
     const quantity_p = document.createElement('p');
     quantity_p.textContent = cartItem.quantity;
     quantity_p.className = 'font-bold text-lg';
