@@ -3,7 +3,8 @@ import menu from '../data/menu.json';
 import { createProductCards } from '../utils/create-product-cards.js';
 import { return_available_products } from '../utils/availability-check.js';
 import '../features/cart.js';
-import '../ui/cart-drawer.js';
+import '../features/favorites-logic.js';
+// import '../ui/cart-drawer.js';
 
 let selected_cat_products_state = null;
 // Create a div container for all the products

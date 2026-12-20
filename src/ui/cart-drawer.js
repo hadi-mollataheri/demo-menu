@@ -18,7 +18,7 @@ let showCart = false;
 export const renderCart = () => {
   const cart = getCart();
   const cartDrawer_div = document.getElementById('cart-drawer-container');
-  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-amber-500 rounded-2xl py-10 flex flex-col justify-between'} `;
+  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-cyan-400 rounded-2xl py-10 flex flex-col justify-between'} `;
   /* ---------------------------------RESET & STOP RENDERING(EDGE CASE)------------------------------------------ */
   cartDrawer_div.innerHTML = null;
   /* ---------------------------------CART HEADER------------------------------------------ */
@@ -47,7 +47,6 @@ export const renderCart = () => {
   const cartProducts = menu.products.filter((product) =>
     cartIDs.has(product.id),
   );
-  console.log('cart products: ', cartProducts);
 
   cartProducts.forEach((product) => {
     const cartItem = cart.find((item) => item.productId === product.id);
@@ -131,7 +130,7 @@ export const renderCart = () => {
   const placeOrder_button = document.createElement('button');
   placeOrder_button.textContent = 'ثبت سفارش';
   placeOrder_button.className =
-    'p-4 bg-amber-900 text-white align-middle mx-auto rounded-xl mt-8.5 cursor-pointer hover:bg-amber-800 active:bg-amber-900';
+    'p-4 bg-amber-800 text-white align-middle mx-auto rounded-xl mt-8.5 cursor-pointer hover:bg-amber-700 active:bg-amber-800';
   cartDrawer_div.appendChild(placeOrder_button);
 };
 
