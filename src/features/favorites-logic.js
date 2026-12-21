@@ -36,7 +36,7 @@ const load = () => {
 // -> and when runs checks the state if the ID is already in the state
 // -> remove it from state and run save();
 // -> otherwise adds that ID to the favorites state array and run save()
-const addToFavorites = (productID) => {
+export const addToFavorites = (productID) => {
   const isItFavorite = favorites.includes(productID);
   if (isItFavorite) {
     let updatedFavorites = favorites.filter((id) => id !== productID);

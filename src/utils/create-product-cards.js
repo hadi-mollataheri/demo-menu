@@ -2,13 +2,16 @@ import { formatPrice } from '../utils/format';
 import menu from '../data/menu.json';
 import { addToCart } from '../features/cart';
 import { renderCart } from '../ui/cart-drawer';
+import heart from '../assets/images/heart.png';
+import { addToFavorites } from '../features/favorites-logic.js';
 
 export const createProductCards = (product) => {
+  
   // Product div.
   const div = document.createElement('div');
   div.dataset.category = product.categoryId;
   div.className =
-    'product flex h-137.5 flex-col items-center justify-between bg-gray-200 rounded-xl p-2.5';
+    'product flex h-137.5 flex-col items-center justify-between bg-gray-200 rounded-xl px-2.5 py-5';
 
   const h2 = document.createElement('h2');
   h2.textContent = product.nameFa;
@@ -20,13 +23,31 @@ export const createProductCards = (product) => {
   image.className = 'w-64 h-64 object-cover rounded';
   div.appendChild(image);
 
+  const details_div = document.createElement('div');
+  details_div.className = 'grid grid-cols-2  h-40 content-between items-center';
+  div.appendChild(details_div);
+
   const description_p = document.createElement('p');
   description_p.textContent = product.description;
-  div.appendChild(description_p);
+  details_div.appendChild(description_p);
+  // TODO: move price nex to the add button and add favorite button next to the description
+  // const favorite_div = document.createElement('div');
+  // favorite_div.className = 'flex justify-end items-center';
+  // details_div.appendChild(favorite_div);
 
-  const price_p = document.createElement('p');
-  price_p.textContent = formatPrice(product.price);
-  div.appendChild(price_p);
+  const favorite_img = document.createElement('img');
+  favorite_img.src = heart;
+  favorite_img.setAttribute('aria-labelledby', 'Favorite');
+  favorite_img.className = 'w-7 h-7 justify-self-end cursor-pointer';
+  favorite_img.addEventListener('click', () => {
+    addToFavorites(product.id);
+  });
+  details_div.appendChild(favorite_img);
+
+  // const favorite_button = document.createElement('button');
+  // favorite_button.innerHTML = favorite_img;
+  // favorite_button.className = 'text-[12px] mr-5';
+  // div.appendChild(favorite_button);
 
   product.tags.forEach((tag) => {
     const a = document.createElement('a');
@@ -39,26 +60,31 @@ export const createProductCards = (product) => {
     a.style.textDecoration = 'underline';
     // TODO: Replace above styles with tailwind style
     a.className = '';
-    div.appendChild(a);
+    details_div.appendChild(a);
   });
 
   // Add availability.
   const availability_p = document.createElement('p');
   availability_p.textContent = product.available ? 'موجود' : 'ناموجود';
-  availability_p.className = `${product.available ? 'text-green-700' : 'text-red-600'}`;
-  div.appendChild(availability_p);
+  availability_p.className = `justify-self-end ${product.available ? 'text-green-700' : 'text-red-600'}`;
+  details_div.appendChild(availability_p);
 
   // Add addToCartButton
   const addToCartButton = document.createElement('button');
   addToCartButton.textContent = 'افزودن به سبد خرید';
   addToCartButton.disabled = product.available ? false : true;
-  addToCartButton.className = `cursor-pointer rounded bg-amber-600 p-2 hover:bg-amber-500 active:bg-amber-600 text-white ${product.available ? '' : 'bg-gray-500 hover:bg-gray-500 active:bg-gray-500'}`;
+  addToCartButton.className = `cursor-pointer rounded bg-amber-600 w-37.5 h-9 pr-2.5  hover:bg-amber-500 active:bg-amber-600 text-white ${product.available ? '' : 'bg-gray-500 hover:bg-gray-500 active:bg-gray-500'}`;
   const handleAddToCart_button = () => {
     addToCart(product.id);
     renderCart();
   };
   addToCartButton.addEventListener('click', handleAddToCart_button);
-  div.appendChild(addToCartButton);
+  details_div.appendChild(addToCartButton);
+
+  const price_p = document.createElement('p');
+  price_p.textContent = formatPrice(product.price);
+  price_p.className = 'justify-self-end';
+  details_div.appendChild(price_p);
 
   return div;
 };
