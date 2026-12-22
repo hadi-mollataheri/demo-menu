@@ -160,11 +160,13 @@ function renderCatTabs() {
 }
 /*----------------------------------------------------------------------------------------*/
 const renderProducts = (products) => {
+  let favesBooleans = [];
   productsDiv.innerHTML = '';
   // Create and render a div container and other elements for all the products
   // when page first loaded without changing the category.
   products.forEach((product) => {
-    const productDiv = createProductCards(product);
+    favesBooleans.push({ id: product.id, like: false });
+    const productDiv = createProductCards(product, favesBooleans);
     // Append each product div to products div.
     productsDiv.appendChild(productDiv);
   });

@@ -3,10 +3,10 @@ import menu from '../data/menu.json';
 import { addToCart } from '../features/cart';
 import { renderCart } from '../ui/cart-drawer';
 import heart from '../assets/images/heart.png';
+import redHeart from '../assets/images/heart-red.png';
 import { addToFavorites } from '../features/favorites-logic.js';
 
-export const createProductCards = (product) => {
-  
+export const createProductCards = (product, favesBooleans) => {
   // Product div.
   const div = document.createElement('div');
   div.dataset.category = product.categoryId;
@@ -30,17 +30,29 @@ export const createProductCards = (product) => {
   const description_p = document.createElement('p');
   description_p.textContent = product.description;
   details_div.appendChild(description_p);
-  // TODO: move price nex to the add button and add favorite button next to the description
+
+  // TODO: Make heart button dynamic regarding to each button
+
   // const favorite_div = document.createElement('div');
   // favorite_div.className = 'flex justify-end items-center';
   // details_div.appendChild(favorite_div);
 
   const favorite_img = document.createElement('img');
   favorite_img.src = heart;
+  favorite_img.id = product.id;
   favorite_img.setAttribute('aria-labelledby', 'Favorite');
   favorite_img.className = 'w-7 h-7 justify-self-end cursor-pointer';
+
   favorite_img.addEventListener('click', () => {
     addToFavorites(product.id);
+
+    const selectedIMG = document.querySelector(`img#${product.id}`);
+
+    const selectedFaveLike = favesBooleans.find(
+      (object) => object.id === product.id,
+    );
+    selectedFaveLike.like = !selectedFaveLike.like;
+    selectedIMG.src = selectedFaveLike.like ? redHeart : heart;
   });
   details_div.appendChild(favorite_img);
 
@@ -58,7 +70,7 @@ export const createProductCards = (product) => {
     a.style.margin = '';
     a.style.color = 'blue';
     a.style.textDecoration = 'underline';
-    // TODO: Replace above styles with tailwind style
+    // TODO: Replace above styles with tailwind style and make the tags inline so just content has pointer
     a.className = '';
     details_div.appendChild(a);
   });
