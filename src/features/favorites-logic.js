@@ -11,7 +11,9 @@ const save = () => {
 // -> the favorites state too should be removed and save it.
 const validate = () => {
   const productsIDs = new Set(menu.products.map((product) => product.id));
-  const validFavorites = favorites.filter((id) => productsIDs.has(id));
+  const validFavorites = favorites.filter((object) =>
+    productsIDs.has(object.id),
+  );
   favorites = validFavorites;
 };
 // Create load function that run on modules load and  In general it keeps the favorite state
@@ -37,14 +39,29 @@ const load = () => {
 // -> remove it from state and run save();
 // -> otherwise adds that ID to the favorites state array and run save()
 export const addToFavorites = (productID) => {
-  const isItFavorite = favorites.includes(productID);
-  if (isItFavorite) {
-    let updatedFavorites = favorites.filter((id) => id !== productID);
+  const selectedObject = favorites.find((obj) => obj.id === productID);
+  if (selectedObject) {
+    let updatedFavorites = favorites.filter(
+      (object) => object.id !== productID,
+    );
     favorites = updatedFavorites;
     save();
   } else {
-    favorites.push(productID);
+    favorites.push({ id: productID, like: false });
     save();
+  }
+};
+//  Create getFavorites function
+export const getFavorites = () => favorites.map((favObj) => favObj);
+// Create toggleAndReturnLike function that toggles the clicked product like button like property and returns it
+export const toggleAndReturnLike = (productId) => {
+  const clickedFaveObj = favorites.find(
+    (favObject) => favObject.id === productId,
+  );
+  if (clickedFaveObj) {
+    clickedFaveObj.like = !clickedFaveObj.like;
+    save();
+    return clickedFaveObj.like;
   }
 };
 

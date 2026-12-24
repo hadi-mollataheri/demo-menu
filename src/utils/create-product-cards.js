@@ -4,69 +4,58 @@ import { addToCart } from '../features/cart';
 import { renderCart } from '../ui/cart-drawer';
 import heart from '../assets/images/heart.png';
 import redHeart from '../assets/images/heart-red.png';
-import { addToFavorites } from '../features/favorites-logic.js';
-
-export const createProductCards = (product, favesBooleans) => {
-  // Product div.
+import {
+  addToFavorites,
+  toggleAndReturnLike,
+  getFavorites,
+} from '../features/favorites-logic.js';
+/* -----------------------------------CREATE PRODUCT FUNCTION---------------------------------------- */
+export const createProductCards = (product) => {
+  /* -----------------------------------PRODUCT DIV---------------------------------------- */
   const div = document.createElement('div');
   div.dataset.category = product.categoryId;
   div.className =
     'product flex h-137.5 flex-col items-center justify-between bg-gray-200 rounded-xl px-2.5 py-5';
-
+  /* -----------------------------------PRODUCT HEADER---------------------------------------- */
   const h2 = document.createElement('h2');
   h2.textContent = product.nameFa;
   h2.className = 'font-bold text-lg';
   div.appendChild(h2);
-
+  /* -----------------------------------PRODUCT IMAGE---------------------------------------- */
   const image = document.createElement('img');
   image.src = product.image;
   image.className = 'w-64 h-64 object-cover rounded';
   div.appendChild(image);
-
+  /* -----------------------------------PRODUCT DETAILS CONTAINER---------------------------------------- */
   const details_div = document.createElement('div');
   details_div.className = 'grid grid-cols-2  h-40 content-between items-center';
   div.appendChild(details_div);
-
+  /* -----------------------------------PRODUCT DESCRIPTION---------------------------------------- */
   const description_p = document.createElement('p');
   description_p.textContent = product.description;
   details_div.appendChild(description_p);
-
-  // TODO: Make heart button dynamic regarding to each button
-
-  // const favorite_div = document.createElement('div');
-  // favorite_div.className = 'flex justify-end items-center';
-  // details_div.appendChild(favorite_div);
-
+  /* -----------------------------------PRODUCT FAVORITE SECTION---------------------------------------- */
   const favorite_img = document.createElement('img');
-  favorite_img.src = heart;
+  const favorites = getFavorites();
+  const favObj = favorites.find((favObj) => favObj.id === product.id);
+  const isLiked = favObj ? favObj.like : false;
+  favorite_img.src = isLiked ? redHeart : heart;
   favorite_img.id = product.id;
   favorite_img.setAttribute('aria-labelledby', 'Favorite');
   favorite_img.className = 'w-7 h-7 justify-self-end cursor-pointer';
-
   favorite_img.addEventListener('click', () => {
     addToFavorites(product.id);
-
     const selectedIMG = document.querySelector(`img#${product.id}`);
-
-    const selectedFaveLike = favesBooleans.find(
-      (object) => object.id === product.id,
-    );
-    selectedFaveLike.like = !selectedFaveLike.like;
-    selectedIMG.src = selectedFaveLike.like ? redHeart : heart;
+    const like = toggleAndReturnLike(product.id);
+    selectedIMG.src = like ? redHeart : heart;
   });
   details_div.appendChild(favorite_img);
-
-  // const favorite_button = document.createElement('button');
-  // favorite_button.innerHTML = favorite_img;
-  // favorite_button.className = 'text-[12px] mr-5';
-  // div.appendChild(favorite_button);
-
+  /* -----------------------------------PRODUCT TAGS---------------------------------------- */
   product.tags.forEach((tag) => {
     const a = document.createElement('a');
     const category = menu.categories.find((c) => tag === c.nameFa);
     a.href = category ? `#${category.id}` : '#';
     a.textContent = tag;
-
     a.style.margin = '';
     a.style.color = 'blue';
     a.style.textDecoration = 'underline';
@@ -74,13 +63,13 @@ export const createProductCards = (product, favesBooleans) => {
     a.className = '';
     details_div.appendChild(a);
   });
-
+  /* -----------------------------------PRODUCT AVAILABILITY---------------------------------------- */
   // Add availability.
   const availability_p = document.createElement('p');
   availability_p.textContent = product.available ? 'موجود' : 'ناموجود';
   availability_p.className = `justify-self-end ${product.available ? 'text-green-700' : 'text-red-600'}`;
   details_div.appendChild(availability_p);
-
+  /* -----------------------------------PRODUCT ADD TO SHOPPING CART SECTION---------------------------------------- */
   // Add addToCartButton
   const addToCartButton = document.createElement('button');
   addToCartButton.textContent = 'افزودن به سبد خرید';
@@ -92,11 +81,11 @@ export const createProductCards = (product, favesBooleans) => {
   };
   addToCartButton.addEventListener('click', handleAddToCart_button);
   details_div.appendChild(addToCartButton);
-
+  /* -----------------------------------PRODUCT PRICE---------------------------------------- */
   const price_p = document.createElement('p');
   price_p.textContent = formatPrice(product.price);
   price_p.className = 'justify-self-end';
   details_div.appendChild(price_p);
-
+  /* -----------------------------------RETURN PRODUCT DIV---------------------------------------- */
   return div;
 };
