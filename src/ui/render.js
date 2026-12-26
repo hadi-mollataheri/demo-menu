@@ -3,13 +3,62 @@ import menu from '../data/menu.json';
 import { createProductCards } from '../utils/create-product-cards.js';
 import { return_available_products } from '../utils/availability-check.js';
 import '../features/cart.js';
-import '../features/favorites-logic.js';
-// import '../ui/cart-drawer.js';
+import { getFavorites } from '../features/favorites-logic.js';
 
 let selected_cat_products_state = null;
 // Create a div container for all the products
 let productsDiv = document.getElementById('products');
 const availabilityError = document.getElementById('availabilityError');
+/*----------------------------------------------------------------------------------------*/
+function renderCatTabs() {
+  // Create a div container for categories.
+  const cats_container_div = document.getElementById('cats-container');
+  cats_container_div.innerHTML = '';
+  availabilityError.textContent = '';
+  checkbox.checked = false;
+  const ul = document.createElement('ul');
+  cats_container_div.appendChild(ul);
+  ul.className = 'flex px-1.5 justify-between';
+
+  const makeCatTab = (id, nameFa) => {
+    const li = document.createElement('li');
+    //  TODO: Create visually effect show witch item is selected with help of selected_cat_products_state.
+    li.className = 'underline text-blue-800 cursor-pointer';
+    li.textContent = nameFa;
+    // Use custom data attribute(data-*) by using .dataset for setting the category on LIs instead of using id,
+    // because later if we have couple of tha cat id code breaks caus we can't have several same id
+    li.dataset.category = id;
+
+    // Logic for showing favorite products
+    const favorites = getFavorites(); // favorites:"[{"id":"p1","like":false}]"
+    // Handle selected_cat_product_state for favorite to be shown when clicked on favorites cat button
+
+    const handle_catSelection_click = () => {
+      //  Clean the filter list option and re-create them so it won't be conflict with category selection
+      filterSelect.value = '';
+      // Update category state with all or new products array that it's list item has been clicked.
+      if (id === 'all') {
+        selected_cat_products_state = menu.products;
+      } else if (id === 'favorites') {
+        const favoriteIDs = new Set(favorites.map((fav) => fav.id));
+        selected_cat_products_state = menu.products.filter((product) =>
+          favoriteIDs.has(product.id),
+        );
+      } else {
+        selected_cat_products_state = selectCategory(id, menu.products);
+      }
+      // Run render function with selected category products state.
+      renderApp();
+    };
+    li.addEventListener('click', handle_catSelection_click);
+    return li;
+  };
+  menu.categories.forEach((cat) =>
+    ul.appendChild(makeCatTab(cat.id, cat.nameFa)),
+  );
+  ul.appendChild(makeCatTab('favorites', 'مورد‌علاقه'));
+  ul.appendChild(makeCatTab('all', 'همه'));
+}
 /*----------------------------------------------------------------------------------------*/
 // Create state for quick filtering(later type is gonna be array).
 let qFilter_state = null;
@@ -123,41 +172,7 @@ const setupSearchListener = () => {
   });
 };
 setupSearchListener();
-/*----------------------------------------------------------------------------------------*/
-function renderCatTabs() {
-  // Create a div container for categories.
-  const cats_container_div = document.getElementById('cats-container');
-  cats_container_div.innerHTML = '';
-  availabilityError.textContent = '';
-  checkbox.checked = false;
-  const ul = document.createElement('ul');
-  cats_container_div.appendChild(ul);
-  ul.className = 'flex px-1.5 justify-between';
-  const makeCatTab = (id, nameFa) => {
-    const li = document.createElement('li');
-    //  TODO: Create visually effect show witch item is selected with help of selected_cat_products_state.
-    li.className = 'underline text-blue-800 cursor-pointer';
-    li.textContent = nameFa;
-    // Use custom data attribute(data-*) by using .dataset for setting the category on LIs instead of using id,
-    // because later if we have couple of tha cat id code breaks caus we can't have several same id
-    li.dataset.category = id;
-    const handle_catSelection_click = () => {
-      //  Clean the filter list option and re-create them so it won't be conflict with category selection
-      filterSelect.value = '';
-      // Update category state with all or new products array that it's list item has been clicked.
-      selected_cat_products_state =
-        id === 'all' ? menu.products : selectCategory(id, menu.products);
-      // Run render function with selected category products state.
-      renderApp();
-    };
-    li.addEventListener('click', handle_catSelection_click);
-    return li;
-  };
-  menu.categories.forEach((cat) =>
-    ul.appendChild(makeCatTab(cat.id, cat.nameFa)),
-  );
-  ul.appendChild(makeCatTab('all', 'همه'));
-}
+
 /*----------------------------------------------------------------------------------------*/
 const renderProducts = (products) => {
   // let favesBooleans = [];
