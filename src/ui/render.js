@@ -10,6 +10,8 @@ let selected_cat_products_state = null;
 let productsDiv = document.getElementById('products');
 const availabilityError = document.getElementById('availabilityError');
 /*----------------------------------------------------------------------------------------*/
+// TODO: when an item is removed from favorites by clicking it's fav button,it's rendered product from
+// category tab should be removed too and if there is nothing on favorites it shows "you have not added any"
 function renderCatTabs() {
   // Create a div container for categories.
   const cats_container_div = document.getElementById('cats-container');
@@ -29,10 +31,7 @@ function renderCatTabs() {
     // because later if we have couple of tha cat id code breaks caus we can't have several same id
     li.dataset.category = id;
 
-    // Logic for showing favorite products
-    const favorites = getFavorites(); // favorites:"[{"id":"p1","like":false}]"
     // Handle selected_cat_product_state for favorite to be shown when clicked on favorites cat button
-
     const handle_catSelection_click = () => {
       //  Clean the filter list option and re-create them so it won't be conflict with category selection
       filterSelect.value = '';
@@ -40,6 +39,7 @@ function renderCatTabs() {
       if (id === 'all') {
         selected_cat_products_state = menu.products;
       } else if (id === 'favorites') {
+        const favorites = getFavorites(); // favorites:"[{"id":"p1","like":false}]"
         const favoriteIDs = new Set(favorites.map((fav) => fav.id));
         selected_cat_products_state = menu.products.filter((product) =>
           favoriteIDs.has(product.id),
