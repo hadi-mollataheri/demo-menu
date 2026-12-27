@@ -10,7 +10,7 @@ import {
   getFavorites,
 } from '../features/favorites-logic.js';
 /* -----------------------------------CREATE PRODUCT FUNCTION---------------------------------------- */
-export const createProductCards = (product) => {
+export const createProductCards = (product, isFavoritesCatClicked) => {
   /* -----------------------------------PRODUCT DIV---------------------------------------- */
   const div = document.createElement('div');
   div.dataset.category = product.categoryId;
@@ -43,12 +43,39 @@ export const createProductCards = (product) => {
   favorite_img.id = product.id;
   favorite_img.setAttribute('aria-labelledby', 'Favorite');
   favorite_img.className = 'w-7 h-7 justify-self-end cursor-pointer';
+
   favorite_img.addEventListener('click', () => {
     addToFavorites(product.id);
     const selectedIMG = document.querySelector(`img#${product.id}`);
     const like = toggleAndReturnLike(product.id);
     selectedIMG.src = like ? redHeart : heart;
+    // If favorites category tab is clicked
+    if (isFavoritesCatClicked) {
+      // Select the favorite object that it's product favorite icon is clicked
+      const favorites = getFavorites();
+      const favObj = favorites.find((favObj) => favObj.id === product.id);
+      // If that favorite object was undefined or falsy
+      if (!favObj) {
+        const clickedFavProduct_div = document.querySelector(
+          `div[data-category=${product.categoryId}]`,
+        );
+        // Remove it from the rendered product
+        clickedFavProduct_div.innerHTML = '';
+        clickedFavProduct_div.className = '';
+      }
+      // If favorites array was empty, Show a message that favorites category is empty that runs after
+      // the removing a rendered product from favorites category products
+      if (favorites.length === 0 || favorites === undefined) {
+        const productsDiv = document.getElementById('products');
+        productsDiv.innerHTML = '';
+        const emptyFav_p = document.createElement('p');
+        emptyFav_p.textContent = 'محصولی یافت نشد!';
+        productsDiv.appendChild(emptyFav_p);
+        return;
+      }
+    }
   });
+
   details_div.appendChild(favorite_img);
   /* -----------------------------------PRODUCT TAGS---------------------------------------- */
   product.tags.forEach((tag) => {

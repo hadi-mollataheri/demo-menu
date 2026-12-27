@@ -6,12 +6,15 @@ import '../features/cart.js';
 import { getFavorites } from '../features/favorites-logic.js';
 
 let selected_cat_products_state = null;
-// Create a div container for all the products
+// Create a toggle state that is responsible for products removal from favorites category and is passed
+// throw renderProducts() to createProduct() utility
+let isFavoritesCatClicked = false;
+
 let productsDiv = document.getElementById('products');
 const availabilityError = document.getElementById('availabilityError');
 /*----------------------------------------------------------------------------------------*/
 // TODO: when an item is removed from favorites by clicking it's fav button,it's rendered product from
-// category tab should be removed too and if there is nothing on favorites it shows "you have not added any"
+// category tab should be removed too.
 function renderCatTabs() {
   // Create a div container for categories.
   const cats_container_div = document.getElementById('cats-container');
@@ -38,13 +41,28 @@ function renderCatTabs() {
       // Update category state with all or new products array that it's list item has been clicked.
       if (id === 'all') {
         selected_cat_products_state = menu.products;
+        // Toggle the isFavoritesCatClicked
+        isFavoritesCatClicked = false;
       } else if (id === 'favorites') {
+        isFavoritesCatClicked = true;
         const favorites = getFavorites(); // favorites:"[{"id":"p1","like":false}]"
+        // If favorites array was empty, Show a message that favorites category is empty that runs
+        // when favorites category tab is clicked
+        if (favorites.length === 0 || favorites === undefined) {
+          productsDiv.innerHTML = '';
+          const emptyFav_p = document.createElement('p');
+          emptyFav_p.textContent = 'محصولی یافت نشد!';
+          productsDiv.appendChild(emptyFav_p);
+          return;
+        }
+
         const favoriteIDs = new Set(favorites.map((fav) => fav.id));
         selected_cat_products_state = menu.products.filter((product) =>
           favoriteIDs.has(product.id),
         );
       } else {
+        // Toggle the isFavoritesCatClicked
+        isFavoritesCatClicked = false;
         selected_cat_products_state = selectCategory(id, menu.products);
       }
       // Run render function with selected category products state.
@@ -175,13 +193,11 @@ setupSearchListener();
 
 /*----------------------------------------------------------------------------------------*/
 const renderProducts = (products) => {
-  // let favesBooleans = [];
   productsDiv.innerHTML = '';
   // Create and render a div container and other elements for all the products
   // when page first loaded without changing the category.
   products.forEach((product) => {
-    // favesBooleans.push({ id: product.id, like: false });
-    const productDiv = createProductCards(product);
+    const productDiv = createProductCards(product, isFavoritesCatClicked);
     // Append each product div to products div.
     productsDiv.appendChild(productDiv);
   });
