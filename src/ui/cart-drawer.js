@@ -11,9 +11,10 @@ import minusSign from '../assets/images/minus2.png';
 import plusSign from '../assets/images/plus2.png';
 import closeIcon from '../assets/images/close.png';
 import disposal from '../assets/images/disposal.png';
+import { renderCheckout } from '../ui/checkout.js';
 
 let showCart = false;
-
+let showCheckout = true;
 /* -----------------------------------CART RENDER FUNCTION---------------------------------------- */
 export const renderCart = () => {
   const cart = getCart();
@@ -128,11 +129,18 @@ export const renderCart = () => {
   total_div.appendChild(totalPrice);
   /* -----------------------------------PLACE AN ORDER---------------------------------------- */
   const placeOrder_button = document.createElement('button');
-  placeOrder_button.textContent = 'ثبت سفارش';
+  placeOrder_button.textContent = 'مرحله بعد';
   placeOrder_button.className =
     'p-4 bg-amber-800 text-white align-middle mx-auto rounded-xl mt-8.5 cursor-pointer hover:bg-amber-700 active:bg-amber-800';
+  placeOrder_button.addEventListener('click', () => {
+    // showCheckout = !showCheckout;
+    // renderCheckout(showCheckout);
+  });
   cartDrawer_div.appendChild(placeOrder_button);
 };
+
+    renderCheckout(showCheckout);
+
 
 /* -----------------------------------CART ICON---------------------------------------- */
 const cartIcon = document.getElementById('shopping-cart-icon');

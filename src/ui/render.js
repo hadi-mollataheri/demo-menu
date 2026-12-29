@@ -13,8 +13,6 @@ let isFavoritesCatClicked = false;
 let productsDiv = document.getElementById('products');
 const availabilityError = document.getElementById('availabilityError');
 /*----------------------------------------------------------------------------------------*/
-// TODO: when an item is removed from favorites by clicking it's fav button,it's rendered product from
-// category tab should be removed too.
 function renderCatTabs() {
   // Create a div container for categories.
   const cats_container_div = document.getElementById('cats-container');
