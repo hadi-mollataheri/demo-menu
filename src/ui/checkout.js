@@ -4,10 +4,10 @@ export const renderCheckout = (showCheckout) => {
     // Create a form element for checkout Form
     const checkout_form = document.createElement('form');
     main.appendChild(checkout_form);
-
+    /*-----------------------------------------CONTACT INFO-----------------------------------------------*/
     const name_fieldset = document.createElement('fieldset');
     checkout_form.appendChild(name_fieldset);
-
+    // Name
     const name_legend = document.createElement('legend');
     name_legend.textContent = 'اطلاعات تماس';
     name_fieldset.appendChild(name_legend);
@@ -23,5 +23,39 @@ export const renderCheckout = (showCheckout) => {
     fullName_input.id = 'full-name';
     fullName_input.className = 'border';
     checkout_form.appendChild(fullName_input);
+    // Phone
+    const phone_label = document.createElement('label');
+    phone_label.textContent = 'شماره موبایل';
+    phone_label.htmlFor = 'phone';
+    checkout_form.appendChild(phone_label);
+
+    const phone_input = document.createElement('input');
+    phone_input.type = 'tel';
+    phone_input.className = 'border';
+    phone_input.id = 'phone';
+    checkout_form.appendChild(phone_input);
+    /*-----------------------------------------HOW TO RECEIVE ORDER-------------------------------------------*/
+    const receive_fieldset = document.createElement('fieldset');
+    checkout_form.appendChild(receive_fieldset);
+
+    const receive_legend = document.createElement('legend');
+    receive_legend.textContent = 'روش دریافت سفارش';
+    receive_fieldset.appendChild(receive_legend);
+    // Receive: address radio item
+    const addressRadio_label = document.createElement('label');
+    addressRadio_label.textContent = 'ارسال به آدرس';
+    addressRadio_label.htmlFor = 'address-item';
+    checkout_form.appendChild(addressRadio_label);
+
+    const addressRadio_input = document.createElement('input');
+    addressRadio_input.type = 'radio';
+    addressRadio_input.id = 'address-item';
+    checkout_form.appendChild(addressRadio_input);
+    // Receive: pickup radio item
+    const pickup_label = document.createElement('label');
+    pickup_label.textContent = 'دریافت حضوری';
+    
+    // Receive: dine_in radio item
+    /*-----------------------------------------ORDER EXPLANATION-----------------------------------------------*/
   }
 };
