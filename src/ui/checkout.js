@@ -64,7 +64,16 @@ export const renderCheckout = (showCheckout) => {
     pickup_input.name = 'receive';
     checkout_form.appendChild(pickup_input);
     // Receive: dine_in radio item
-    
+    const dineIn_label = document.createElement('label');
+    dineIn_label.textContent = 'سرو در سالن';
+    dineIn_label.htmlFor = 'dineIn-item';
+    checkout_form.appendChild(dineIn_label);
+
+    const dineIn_input = document.createElement('input');
+    dineIn_input.type = 'radio';
+    dineIn_input.id = 'dineIn-item';
+    dineIn_input.name = 'receive';
+    checkout_form.appendChild(dineIn_input);
     /*-----------------------------------------ORDER EXPLANATION-----------------------------------------------*/
   }
 };
