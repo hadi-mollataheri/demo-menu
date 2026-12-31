@@ -53,6 +53,7 @@ export const renderCheckout = (showCheckout) => {
     const addressRadio_input = document.createElement('input');
     addressRadio_input.type = 'radio';
     addressRadio_input.name = 'receive';
+    addressRadio_input.checked = true;
     addressRadio_input.id = 'address-item';
     receive_fieldset.appendChild(addressRadio_input);
     // Receive: pickup radio item
@@ -82,10 +83,12 @@ export const renderCheckout = (showCheckout) => {
     if (showAddress) {
       const address_label = document.createElement('label');
       address_label.textContent = 'آدرس';
+      address_label.htmlFor = 'address';
       receive_fieldset.appendChild(address_label);
 
       const address_input = document.createElement('input');
       address_input.type = 'address';
+      address_input.id = 'address';
       address_input.className = 'border';
       receive_fieldset.appendChild(address_input);
     }
