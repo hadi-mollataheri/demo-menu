@@ -1,8 +1,11 @@
 export const renderCheckout = (showCheckout) => {
   if (showCheckout) {
+    let showAddress = false;
+
     const main = document.querySelector('main');
     // Create a form element for checkout Form
     const checkout_form = document.createElement('form');
+    checkout_form.className = 'flex flex-col';
     main.appendChild(checkout_form);
     /*-----------------------------------------CONTACT INFO-----------------------------------------------*/
     const name_fieldset = document.createElement('fieldset');
@@ -15,25 +18,25 @@ export const renderCheckout = (showCheckout) => {
     const fullName_label = document.createElement('label');
     fullName_label.htmlFor = 'full-name';
     fullName_label.textContent = 'نام و نام خانوادگی';
-    checkout_form.appendChild(fullName_label);
+    name_fieldset.appendChild(fullName_label);
 
     const fullName_input = document.createElement('input');
     fullName_input.type = 'text';
     fullName_input.name = 'full-name';
     fullName_input.id = 'full-name';
     fullName_input.className = 'border';
-    checkout_form.appendChild(fullName_input);
+    name_fieldset.appendChild(fullName_input);
     // Phone
     const phone_label = document.createElement('label');
     phone_label.textContent = 'شماره موبایل';
     phone_label.htmlFor = 'phone';
-    checkout_form.appendChild(phone_label);
+    name_fieldset.appendChild(phone_label);
 
     const phone_input = document.createElement('input');
     phone_input.type = 'tel';
     phone_input.className = 'border';
     phone_input.id = 'phone';
-    checkout_form.appendChild(phone_input);
+    name_fieldset.appendChild(phone_input);
     /*-----------------------------------------HOW TO RECEIVE ORDER-------------------------------------------*/
     const receive_fieldset = document.createElement('fieldset');
     checkout_form.appendChild(receive_fieldset);
@@ -45,35 +48,48 @@ export const renderCheckout = (showCheckout) => {
     const addressRadio_label = document.createElement('label');
     addressRadio_label.textContent = 'ارسال به آدرس';
     addressRadio_label.htmlFor = 'address-item';
-    checkout_form.appendChild(addressRadio_label);
+    receive_fieldset.appendChild(addressRadio_label);
 
     const addressRadio_input = document.createElement('input');
     addressRadio_input.type = 'radio';
     addressRadio_input.name = 'receive';
     addressRadio_input.id = 'address-item';
-    checkout_form.appendChild(addressRadio_input);
+    receive_fieldset.appendChild(addressRadio_input);
     // Receive: pickup radio item
     const pickup_label = document.createElement('label');
     pickup_label.textContent = 'دریافت حضوری';
     pickup_label.htmlFor = 'pickup-item';
-    checkout_form.appendChild(pickup_label);
+    receive_fieldset.appendChild(pickup_label);
 
     const pickup_input = document.createElement('input');
     pickup_input.type = 'radio';
     pickup_input.id = 'pickup-item';
     pickup_input.name = 'receive';
-    checkout_form.appendChild(pickup_input);
+    receive_fieldset.appendChild(pickup_input);
     // Receive: dine_in radio item
     const dineIn_label = document.createElement('label');
     dineIn_label.textContent = 'سرو در سالن';
     dineIn_label.htmlFor = 'dineIn-item';
-    checkout_form.appendChild(dineIn_label);
+    receive_fieldset.appendChild(dineIn_label);
 
     const dineIn_input = document.createElement('input');
     dineIn_input.type = 'radio';
     dineIn_input.id = 'dineIn-item';
     dineIn_input.name = 'receive';
-    checkout_form.appendChild(dineIn_input);
+    receive_fieldset.appendChild(dineIn_input);
+
+    // Receive: user address input when address radio item is clicked
+    if (showAddress) {
+      const address_label = document.createElement('label');
+      address_label.textContent = 'آدرس';
+      receive_fieldset.appendChild(address_label);
+
+      const address_input = document.createElement('input');
+      address_input.type = 'address';
+      address_input.className = 'border';
+      receive_fieldset.appendChild(address_input);
+    }
+
     /*-----------------------------------------ORDER EXPLANATIONS-----------------------------------------------*/
     const explanations_label = document.createElement('label');
     explanations_label.textContent = 'توضیحات';
