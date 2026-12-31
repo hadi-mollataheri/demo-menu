@@ -49,13 +49,22 @@ export const renderCheckout = (showCheckout) => {
 
     const addressRadio_input = document.createElement('input');
     addressRadio_input.type = 'radio';
+    addressRadio_input.name = 'receive';
     addressRadio_input.id = 'address-item';
     checkout_form.appendChild(addressRadio_input);
     // Receive: pickup radio item
     const pickup_label = document.createElement('label');
     pickup_label.textContent = 'دریافت حضوری';
-    
+    pickup_label.htmlFor = 'pickup-item';
+    checkout_form.appendChild(pickup_label);
+
+    const pickup_input = document.createElement('input');
+    pickup_input.type = 'radio';
+    pickup_input.id = 'pickup-item';
+    pickup_input.name = 'receive';
+    checkout_form.appendChild(pickup_input);
     // Receive: dine_in radio item
+    
     /*-----------------------------------------ORDER EXPLANATION-----------------------------------------------*/
   }
 };
