@@ -5,7 +5,8 @@ export const renderCheckout = (showCheckout) => {
     const main = document.querySelector('main');
     // Create a form element for checkout Form
     const checkout_form = document.createElement('form');
-    checkout_form.className = 'flex flex-col';
+    checkout_form.className =
+      'flex flex-col absolute top-50 min-w-[90vw] px-5 min-h-[85vh]  bg-blue-300 rounded-2xl py-10 leading-10';
     main.appendChild(checkout_form);
     /*-----------------------------------------CONTACT INFO-----------------------------------------------*/
     const name_fieldset = document.createElement('fieldset');

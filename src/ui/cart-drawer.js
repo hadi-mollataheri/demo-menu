@@ -14,12 +14,12 @@ import disposal from '../assets/images/disposal.png';
 import { renderCheckout } from '../ui/checkout.js';
 
 let showCart = false;
-let showCheckout = true;
+let showCheckout = false;
 /* -----------------------------------CART RENDER FUNCTION---------------------------------------- */
 export const renderCart = () => {
   const cart = getCart();
   const cartDrawer_div = document.getElementById('cart-drawer-container');
-  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 pt-12 min-h-[85vh]  bg-cyan-400 rounded-2xl py-10 flex flex-col justify-between'} `;
+  cartDrawer_div.className = `${!showCart ? 'hidden' : ' block absolute top-50 min-w-[90vw] px-5 min-h-[85vh]  bg-cyan-400 rounded-2xl py-10 flex flex-col justify-between'} `;
   /* ---------------------------------RESET & STOP RENDERING(EDGE CASE)------------------------------------------ */
   cartDrawer_div.innerHTML = null;
   /* ---------------------------------CART HEADER------------------------------------------ */
@@ -133,14 +133,13 @@ export const renderCart = () => {
   placeOrder_button.className =
     'p-4 bg-amber-800 text-white align-middle mx-auto rounded-xl mt-8.5 cursor-pointer hover:bg-amber-700 active:bg-amber-800';
   placeOrder_button.addEventListener('click', () => {
-    // showCheckout = !showCheckout;
-    // renderCheckout(showCheckout);
+    showCheckout = true;
+    renderCheckout(showCheckout);
   });
   cartDrawer_div.appendChild(placeOrder_button);
 };
 
-    renderCheckout(showCheckout);
-
+renderCheckout(showCheckout);
 
 /* -----------------------------------CART ICON---------------------------------------- */
 const cartIcon = document.getElementById('shopping-cart-icon');
