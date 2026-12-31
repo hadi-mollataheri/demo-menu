@@ -74,6 +74,17 @@ export const renderCheckout = (showCheckout) => {
     dineIn_input.id = 'dineIn-item';
     dineIn_input.name = 'receive';
     checkout_form.appendChild(dineIn_input);
-    /*-----------------------------------------ORDER EXPLANATION-----------------------------------------------*/
+    /*-----------------------------------------ORDER EXPLANATIONS-----------------------------------------------*/
+    const explanations_label = document.createElement('label');
+    explanations_label.textContent = 'توضیحات';
+    explanations_label.htmlFor = 'order-explanations';
+    checkout_form.appendChild(explanations_label);
+
+    const explanations_input = document.createElement('input');
+    explanations_input.type = 'text';
+    explanations_input.id = 'order-explanations';
+    explanations_input.name = 'explanations';
+    explanations_input.className = 'border';
+    checkout_form.appendChild(explanations_input);
   }
 };
