@@ -6,10 +6,11 @@ export const renderCheckout = (showCheckout) => {
     // Create a form element for checkout Form
     const checkout_form = document.createElement('form');
     checkout_form.className =
-      'flex flex-col absolute top-50 min-w-[90vw] px-5 min-h-[85vh]  bg-blue-300 rounded-2xl py-10 leading-10';
+      'flex flex-col absolute top-50 min-w-[90vw]  min-h-[85vh]  bg-blue-300 rounded-2xl px-5 py-10 leading-10';
     main.appendChild(checkout_form);
     /*-----------------------------------------CONTACT INFO-----------------------------------------------*/
     const name_fieldset = document.createElement('fieldset');
+    name_fieldset.className = 'flex flex-col';
     checkout_form.appendChild(name_fieldset);
     // Name
     const name_legend = document.createElement('legend');
@@ -40,6 +41,7 @@ export const renderCheckout = (showCheckout) => {
     name_fieldset.appendChild(phone_input);
     /*-----------------------------------------HOW TO RECEIVE ORDER-------------------------------------------*/
     const receive_fieldset = document.createElement('fieldset');
+    receive_fieldset.className = '';
     checkout_form.appendChild(receive_fieldset);
 
     const receive_legend = document.createElement('legend');
@@ -54,6 +56,7 @@ export const renderCheckout = (showCheckout) => {
     const addressRadio_input = document.createElement('input');
     addressRadio_input.type = 'radio';
     addressRadio_input.name = 'receive';
+    addressRadio_input.value = 'address';
     addressRadio_input.checked = true;
     addressRadio_input.id = 'address-item';
     receive_fieldset.appendChild(addressRadio_input);
@@ -67,6 +70,7 @@ export const renderCheckout = (showCheckout) => {
     pickup_input.type = 'radio';
     pickup_input.id = 'pickup-item';
     pickup_input.name = 'receive';
+    pickup_input.value = 'pickup';
     receive_fieldset.appendChild(pickup_input);
     // Receive: dine_in radio item
     const dineIn_label = document.createElement('label');
@@ -78,6 +82,7 @@ export const renderCheckout = (showCheckout) => {
     dineIn_input.type = 'radio';
     dineIn_input.id = 'dineIn-item';
     dineIn_input.name = 'receive';
+    dineIn_input.value = 'dine-in';
     receive_fieldset.appendChild(dineIn_input);
 
     // Receive: user address input when address radio item is clicked
@@ -106,5 +111,12 @@ export const renderCheckout = (showCheckout) => {
     explanations_input.name = 'explanations';
     explanations_input.className = 'border';
     checkout_form.appendChild(explanations_input);
+    /*-----------------------------------------CONTINUE TO PAY-----------------------------------------------*/
+    const continueToPay_input = document.createElement('input');
+    continueToPay_input.value = 'ادامه جهت پرداخت';
+    continueToPay_input.type = 'submit';
+    continueToPay_input.className =
+      'px-2 py-1 bg-amber-800 text-white align-middle mx-auto rounded-xl mt-8.5 cursor-pointer hover:bg-amber-700 active:bg-amber-800';
+    checkout_form.appendChild(continueToPay_input);
   }
 };
