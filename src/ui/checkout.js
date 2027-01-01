@@ -27,6 +27,7 @@ export const renderCheckout = (showCheckout) => {
     fullName_input.name = 'full-name';
     fullName_input.id = 'full-name';
     fullName_input.className = 'border';
+    fullName_input.required = true;
     name_fieldset.appendChild(fullName_input);
     // Phone
     const phone_label = document.createElement('label');
@@ -38,6 +39,8 @@ export const renderCheckout = (showCheckout) => {
     phone_input.type = 'tel';
     phone_input.className = 'border';
     phone_input.id = 'phone';
+    phone_input.required = true;
+    phone_input.name = 'phone-number';
     name_fieldset.appendChild(phone_input);
     /*-----------------------------------------HOW TO RECEIVE ORDER-------------------------------------------*/
     const receive_fieldset = document.createElement('fieldset');
@@ -59,6 +62,7 @@ export const renderCheckout = (showCheckout) => {
     addressRadio_input.value = 'address';
     addressRadio_input.checked = true;
     addressRadio_input.id = 'address-item';
+    addressRadio_input.required = true;
     receive_fieldset.appendChild(addressRadio_input);
     // Receive: pickup radio item
     const pickup_label = document.createElement('label');
