@@ -12,11 +12,11 @@ export const renderCheckout = (showCheckout) => {
     const name_fieldset = document.createElement('fieldset');
     name_fieldset.className = 'flex flex-col';
     checkout_form.appendChild(name_fieldset);
-    // Name
+
     const name_legend = document.createElement('legend');
     name_legend.textContent = 'اطلاعات تماس';
     name_fieldset.appendChild(name_legend);
-
+    // Name
     const fullName_label = document.createElement('label');
     fullName_label.htmlFor = 'full-name';
     fullName_label.textContent = 'نام و نام خانوادگی';
@@ -28,6 +28,8 @@ export const renderCheckout = (showCheckout) => {
     fullName_input.id = 'full-name';
     fullName_input.className = 'border';
     fullName_input.required = true;
+    fullName_input.minLength = 3;
+    fullName_input.maxLength = 50;
     name_fieldset.appendChild(fullName_input);
     // Phone
     const phone_label = document.createElement('label');
@@ -41,6 +43,9 @@ export const renderCheckout = (showCheckout) => {
     phone_input.id = 'phone';
     phone_input.required = true;
     phone_input.name = 'phone-number';
+    phone_input.minLength = 11;
+    phone_input.maxLength = 11;
+    phone_input.placeholder = 'مثال: 09123456789';
     name_fieldset.appendChild(phone_input);
     /*-----------------------------------------HOW TO RECEIVE ORDER-------------------------------------------*/
     const receive_fieldset = document.createElement('fieldset');
@@ -100,6 +105,7 @@ export const renderCheckout = (showCheckout) => {
       address_input.type = 'address';
       address_input.id = 'address';
       address_input.className = 'border';
+      address_input.minLength = 10;
       receive_fieldset.appendChild(address_input);
     }
 
